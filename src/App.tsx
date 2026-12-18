@@ -1,52 +1,130 @@
-const profile = 'https://github.com/iliasgotweirdcodes'
+const github = 'https://github.com/iliasgotweirdcodes'
 const linkedin = 'https://www.linkedin.com/in/ilias-el-hlal-5ab9a024a/'
 const email = 'iliaselhlal1@gmail.com'
 
-const projects = [
-  { number: '01', name: 'Minishell', category: 'Systems / Shell', description: 'An interactive Unix shell with command parsing, variable expansion, pipelines, redirections, and built-in commands.', tags: ['C', 'Processes', 'Parsing'], href: `${profile}/minishell`, mark: '>_' },
-  { number: '02', name: 'so_long', category: 'Game / Graphics', description: 'A small 2D game built with MiniLibX, featuring map validation, movement, collectibles, and an exit goal.', tags: ['C', 'MiniLibX', 'Game logic'], href: `${profile}/so_long`, mark: '▦' },
-  { number: '03', name: 'Push Swap', category: 'Algorithms / Data structures', description: 'A two-stack sorting program that produces a sequence of constrained moves to order a list of integers.', tags: ['C', 'Stacks', 'Sorting'], href: `${profile}/push_swap`, mark: '↕' },
-  { number: '04', name: 'Philosophers', category: 'Concurrency / Simulation', description: 'A dining philosophers simulation using POSIX threads and mutexes to coordinate shared resources.', tags: ['C', 'Pthreads', 'Mutexes'], href: `${profile}/philosophers`, mark: '◌' },
+type Project = {
+  number: string
+  name: string
+  subtitle: string
+  description: string
+  tools: string[]
+  visual: 'teamroom' | 'minishell' | 'philosophers' | 'inception'
+  href?: string
+  status?: string
+}
+
+const projects: Project[] = [
+  {
+    number: '01',
+    name: 'ft_transcendence',
+    subtitle: 'Full stack / Team project',
+    description: 'TeamRoom is a collaborative workspace for team planning and real-time communication. I worked on direct and team chat, presence, and Socket.IO delivery.',
+    tools: ['React', 'Express', 'PostgreSQL', 'Socket.IO'],
+    visual: 'teamroom',
+    status: 'Private · Coming soon',
+  },
+  {
+    number: '02',
+    name: 'Minishell',
+    subtitle: 'Systems / Shell',
+    description: 'An interactive Unix shell with custom parsing, variable expansion, pipelines, redirections, and built-in commands.',
+    tools: ['C', 'Unix', 'Processes'],
+    visual: 'minishell',
+    href: `${github}/minishell`,
+  },
+  {
+    number: '03',
+    name: 'Philosophers',
+    subtitle: 'Concurrency / Simulation',
+    description: 'A dining philosophers simulation using POSIX threads and mutexes to coordinate shared resources.',
+    tools: ['C', 'Pthreads', 'Mutexes'],
+    visual: 'philosophers',
+    href: `${github}/philosophers`,
+  },
+  {
+    number: '04',
+    name: 'Inception',
+    subtitle: 'Infrastructure / DevOps',
+    description: 'A Docker Compose infrastructure with custom NGINX, WordPress, and MariaDB containers, secured with HTTPS and persistent storage.',
+    tools: ['Docker', 'NGINX', 'MariaDB'],
+    visual: 'inception',
+    status: 'Private repository',
+  },
 ]
 
-const focusAreas = [
-  { number: '01', title: 'Systems programming', copy: 'Working close to the operating system with processes, signals, memory, and Unix tools.' },
-  { number: '02', title: 'Problem solving', copy: 'Turning constraints into clear algorithms and practical data structures.' },
-  { number: '03', title: 'Web development', copy: 'Building interfaces with React, TypeScript, and modern web tools.' },
-]
+const skills = ['C', 'React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'Socket.IO', 'Docker', 'Linux', 'Git']
+
+function Arrow({ diagonal = false }: { diagonal?: boolean }) {
+  return <span aria-hidden="true">{diagonal ? '↗' : '→'}</span>
+}
+
+function ProjectVisual({ kind }: { kind: Project['visual'] }) {
+  if (kind === 'teamroom') {
+    return <div className="visual visual-teamroom" aria-hidden="true">
+      <div className="mock-dashboard">
+        <div className="mock-sidebar"><span className="mock-logo">T</span><i /><i /><i /><i /></div>
+        <div className="mock-main"><div className="mock-top"><span>teamroom / workspace</span><b>● ● ●</b></div><div className="mock-title">Good morning, team.</div><div className="mock-columns"><div><b>To do</b><span /><span /></div><div><b>In progress</b><span /><span /></div><div><b>Done</b><span /><span /></div></div></div>
+        <div className="mock-chat"><span>Team chat</span><i /><i /><i /></div>
+      </div>
+    </div>
+  }
+  if (kind === 'minishell') {
+    return <div className="visual visual-minishell" aria-hidden="true"><div className="terminal"><div className="terminal-top"><span><i /><i /><i /></span><b>minishell</b></div><div className="terminal-lines"><p><em>$</em> echo "hello, world"</p><p>hello, world</p><p><em>$</em> ls -la | grep .c</p><p>minishell.c</p><p><em>$</em> <span className="cursor" /></p></div></div><span className="terminal-spark">✳</span></div>
+  }
+  if (kind === 'philosophers') {
+    return <div className="visual visual-philosophers" aria-hidden="true"><div className="table-orbit"><div className="table-center">THREADS<br />&amp; MUTEXES</div>{Array.from({ length: 5 }, (_, index) => <span className={`seat seat-${index + 1}`} key={index}>{index + 1}</span>)}</div></div>
+  }
+  return <div className="visual visual-inception" aria-hidden="true"><div className="inception-stack"><div className="stack-card stack-nginx"><small>01 / PROXY</small><strong>NGINX</strong></div><div className="stack-card stack-wordpress"><small>02 / APP</small><strong>WordPress</strong></div><div className="stack-card stack-mariadb"><small>03 / DATA</small><strong>MariaDB</strong></div></div></div>
+}
+
+function ProjectCard({ project }: { project: Project }) {
+  return <article className="project-card">
+    <ProjectVisual kind={project.visual} />
+    <div className="project-info">
+      <div className="project-meta"><span>{project.number} / {project.subtitle}</span>{project.status && <span className="project-status">{project.status}</span>}</div>
+      <div className="project-heading"><h3>{project.name}</h3>{project.href && <a href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.name} on GitHub`} className="project-arrow"><Arrow diagonal /></a>}</div>
+      <p>{project.description}</p>
+      <div className="project-tools">{project.tools.map(tool => <span key={tool}>{tool}</span>)}</div>
+    </div>
+  </article>
+}
 
 export default function App() {
   return <>
     <a className="skip-link" href="#main">Skip to content</a>
-    <div className="site-shell">
+    <div className="site-shell" id="top">
       <header className="site-header">
-        <a className="wordmark" href="#top" aria-label="El hlal ilias, back to top">ilias<span>.</span></a>
-        <nav className="site-nav" aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-        <a className="header-link" href={profile} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a className="brand" href="#top" aria-label="El hlal ilias, back to top">I<span>.</span></a>
+        <nav aria-label="Main navigation"><a href="#work">Works</a><a href="#about">About</a><a href="#skills">Skills</a></nav>
+        <a className="header-contact" href={`mailto:${email}`}>Say hello <Arrow diagonal /></a>
       </header>
+
       <main id="main">
-        <section className="hero" id="top" aria-labelledby="hero-title">
-          <div className="hero-copy">
-            <div className="eyebrow"><span /> El hlal ilias</div>
-            <h1 id="hero-title">Full stack developer. <em>CS student.</em></h1>
-            <p className="hero-intro">I study computer science at 1337, part of the 42 Network. Explore my work and connect with me here.</p>
-            <div className="hero-actions"><a className="button button-primary" href="#work">Explore my work <span aria-hidden="true">↗</span></a><a className="text-link" href="#about">More about me <span aria-hidden="true">↓</span></a></div>
+        <section className="hero section-wrap" aria-labelledby="hero-title">
+          <div className="hero-glow" aria-hidden="true" />
+          <div className="hero-content"><div className="eyebrow"><span className="eyebrow-dot" /> El hlal ilias <span className="eyebrow-rule" /> Full stack developer</div>
+            <h1 id="hero-title">Building digital<br /><span>experiences</span> with<br />purpose<span className="accent-period">.</span></h1>
+            <p>I&apos;m a full stack developer and computer science student at 1337, part of the 42 Network. I build across the web, systems, and infrastructure.</p>
+            <div className="hero-actions"><a className="button button-primary" href="#work">Explore my work <Arrow diagonal /></a><a className="button button-ghost" href={`mailto:${email}`}>Get in touch <Arrow diagonal /></a></div>
           </div>
-          <div className="hero-art" aria-hidden="true"><div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="orbit orbit-three" /><div className="art-center">&lt;/&gt;</div><span className="art-label art-label-one">THINK</span><span className="art-label art-label-two">BUILD</span><span className="art-label art-label-three">REPEAT</span><span className="art-spark art-spark-one">✳</span><span className="art-spark art-spark-two">✳</span></div>
-          <div className="hero-footer">Scroll to explore <span /></div>
+          <div className="hero-visual" aria-hidden="true"><div className="hero-ring ring-outer" /><div className="hero-ring ring-inner" /><div className="hero-core"><span>&lt;/&gt;</span></div><span className="hero-orbit-label label-one">DESIGN</span><span className="hero-orbit-label label-two">DEVELOP</span><span className="hero-orbit-label label-three">DEPLOY</span><span className="hero-star">✳</span></div>
+          <div className="hero-bottom"><span>Scroll to explore</span><span className="hero-bottom-line" /><span>1337 · 42 Network</span></div>
         </section>
-        <section className="work section" id="work" aria-labelledby="work-title">
-          <div className="section-heading"><div><p className="section-kicker">01 / Selected work</p><h2 id="work-title">Things I&apos;ve <em>made.</em></h2></div><p className="section-aside">A few projects that taught me to think deeper, debug better, and keep building.</p></div>
-          <div className="project-grid">{projects.map(project => <a className="project-card" href={project.href} target="_blank" rel="noopener noreferrer" key={project.number} aria-label={`View ${project.name} on GitHub`}><div className="project-art" data-project={project.number}><span className="project-mark">{project.mark}</span><span className="project-index">{project.number} / 04</span></div><div className="project-body"><p className="project-category">{project.category}</p><div className="project-title-row"><h3>{project.name}</h3><span aria-hidden="true">↗</span></div><p className="project-description">{project.description}</p><div className="project-tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div></a>)}</div>
-          <a className="all-work-link" href={profile} target="_blank" rel="noopener noreferrer">See more on GitHub <span aria-hidden="true">↗</span></a>
+
+        <section className="work section-wrap" id="work" aria-labelledby="work-title">
+          <div className="section-heading"><div><p className="overline">01 / Selected projects</p><h2 id="work-title">Work that <span>speaks.</span></h2></div><p>A selection of projects across full stack development, systems, concurrency, and infrastructure.</p></div>
+          <div className="project-grid">{projects.map(project => <ProjectCard project={project} key={project.number} />)}</div>
+          <a className="inline-link" href={github} target="_blank" rel="noopener noreferrer">More on GitHub <Arrow diagonal /></a>
         </section>
-        <section className="about section" id="about" aria-labelledby="about-title">
-          <div className="about-heading"><p className="section-kicker">02 / About me</p><h2 id="about-title">Learning and<br /><em>building.</em></h2><p>I&apos;m El hlal ilias, a full stack developer and computer science student at 1337 (42 Network). My public repositories cover systems programming, algorithms, and web development.</p></div>
-          <div className="focus-list">{focusAreas.map(area => <div className="focus-item" key={area.number}><span className="focus-number">{area.number}</span><div><h3>{area.title}</h3><p>{area.copy}</p></div><span className="focus-star" aria-hidden="true">✳</span></div>)}</div>
-        </section>
-        <section className="contact section" id="contact" aria-labelledby="contact-title"><p className="section-kicker">03 / Get in touch</p><h2 id="contact-title">Let&apos;s<br /><em>connect.</em></h2><p>Reach out by email or find me on GitHub and LinkedIn.</p><a className="button button-light" href={`mailto:${email}`}>Send an email <span aria-hidden="true">↗</span></a><div className="contact-links"><a href={profile} target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href={linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href={`mailto:${email}`}>{email}</a></div><span className="contact-spark" aria-hidden="true">✳</span></section>
+
+        <section className="about section-wrap" id="about" aria-labelledby="about-title"><div className="about-intro"><p className="overline">02 / About me</p><h2 id="about-title">A developer who likes to <span>go deeper.</span></h2></div><div className="about-copy"><p>I&apos;m El hlal ilias, a full stack developer and computer science student at <strong>1337 (42 Network)</strong>. My work brings together web applications, low-level programming, and infrastructure.</p><p>From real-time team tools to shells and containerized services, each project is a chance to understand a system and make it work better.</p><a className="inline-link" href={linkedin} target="_blank" rel="noopener noreferrer">Connect on LinkedIn <Arrow diagonal /></a></div></section>
+
+        <section className="skills section-wrap" id="skills" aria-labelledby="skills-title"><div className="section-heading"><div><p className="overline">03 / Toolkit</p><h2 id="skills-title">Tools I <span>work with.</span></h2></div><p>A practical toolkit shaped by building and shipping projects.</p></div><div className="skill-grid">{skills.map((skill, index) => <div className="skill-tile" key={skill}><span>{String(index + 1).padStart(2, '0')}</span><strong>{skill}</strong><i aria-hidden="true">↗</i></div>)}</div></section>
+
+        <section className="contact section-wrap" id="contact" aria-labelledby="contact-title"><p className="overline">04 / Contact</p><h2 id="contact-title">Have an idea?<br /><span>Let&apos;s talk.</span></h2><p>For projects, opportunities, or a good conversation about software, send me a message.</p><a className="contact-email" href={`mailto:${email}`}>{email} <Arrow diagonal /></a><div className="contact-socials"><a href={github} target="_blank" rel="noopener noreferrer">GitHub <Arrow diagonal /></a><a href={linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <Arrow diagonal /></a></div></section>
       </main>
-      <footer className="site-footer"><a className="wordmark" href="#top" aria-label="El hlal ilias, back to top">ilias<span>.</span></a><span>El hlal ilias · Full stack developer</span><div className="footer-links"><a href={profile} target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href={linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></footer>
+
+      <footer className="site-footer"><a className="brand" href="#top" aria-label="Back to top">I<span>.</span></a><span>© {new Date().getFullYear()} El hlal ilias</span><a href="#top">Back to top ↑</a></footer>
     </div>
   </>
 }
