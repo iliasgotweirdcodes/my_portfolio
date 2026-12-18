@@ -48,6 +48,27 @@ section[id] { scroll-margin-top: 105px; }
 .hero::before { position: absolute; z-index: -3; inset: 0; content: ''; background: radial-gradient(circle at 78% 17%, #300018 0%, transparent 46%), var(--background); }
 .hero-glow { position: absolute; z-index: -2; top: -420px; right: -175px; width: min(930px, 76vw); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 54%, #900030 0%, #5c0026 50%, #300018 73%, transparent 75%); filter: blur(5px); opacity: .95; animation: heatPulse 9s ease-in-out infinite alternate; }
 .hero-glow::after { position: absolute; inset: 5%; border-radius: 50%; content: ''; background-image: radial-gradient(#f2afbc39 1px, transparent 1.2px); background-size: 7px 7px; mask-image: radial-gradient(circle, transparent 17%, #000 78%); }
+.cosmic-layer { position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+.crescent { position: absolute; width: 58px; height: 58px; border-radius: 50%; box-shadow: inset -13px -5px 0 2px #f6c4d1; filter: drop-shadow(0 0 13px #e9608b8c); opacity: .8; animation: moonDrift 12s ease-in-out infinite alternate; }
+.cosmic-star { position: absolute; color: #ffe7ed; font-size: 13px; line-height: 1; text-shadow: 0 0 15px #f07b9d; opacity: .7; animation: starTwinkle 4s ease-in-out infinite alternate; }
+.cosmic-hero .moon-one { top: 13%; left: 48%; transform: rotate(-24deg) scale(.7); }
+.cosmic-hero .moon-two { right: 7%; bottom: 15%; transform: rotate(32deg) scale(.45); animation-delay: -5s; }
+.cosmic-hero .star-1 { top: 19%; left: 42%; }
+.cosmic-hero .star-2 { top: 33%; right: 11%; font-size: 9px; animation-delay: -1s; }
+.cosmic-hero .star-3 { top: 8%; right: 28%; font-size: 17px; animation-delay: -2s; }
+.cosmic-hero .star-4 { bottom: 23%; right: 35%; font-size: 10px; animation-delay: -3s; }
+.cosmic-hero .star-5 { bottom: 17%; left: 56%; animation-delay: -1.5s; }
+.cosmic-hero .star-6 { top: 47%; left: 55%; font-size: 8px; animation-delay: -3.5s; }
+.cosmic-hero .star-7 { top: 57%; right: 5%; font-size: 11px; animation-delay: -2.5s; }
+.cosmic-contact .moon-one { top: 13%; right: 14%; transform: rotate(16deg) scale(.9); }
+.cosmic-contact .moon-two { right: 34%; bottom: 15%; transform: rotate(-28deg) scale(.46); animation-delay: -6s; }
+.cosmic-contact .star-1 { top: 11%; right: 33%; }
+.cosmic-contact .star-2 { top: 34%; right: 7%; font-size: 8px; animation-delay: -2s; }
+.cosmic-contact .star-3 { top: 49%; right: 25%; font-size: 15px; animation-delay: -1.4s; }
+.cosmic-contact .star-4 { bottom: 15%; right: 13%; font-size: 9px; animation-delay: -3s; }
+.cosmic-contact .star-5 { bottom: 29%; right: 42%; animation-delay: -1.5s; }
+.cosmic-contact .star-6 { top: 7%; right: 4%; font-size: 8px; animation-delay: -3.5s; }
+.cosmic-contact .star-7 { bottom: 9%; right: 30%; font-size: 11px; animation-delay: -2.5s; }
 .hero-content { position: relative; z-index: 2; padding: 108px 0 125px; }
 .eyebrow, .overline { font-family: 'Space Grotesk', sans-serif; color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
 .eyebrow { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
@@ -198,7 +219,8 @@ h2 { margin-bottom: 0; font-size: clamp(52px, 5.5vw, 88px); line-height: 1.04; l
 .contact-socials a { display: inline-flex; gap: 12px; color: #e3d5d8; font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 600; }
 .contact-socials a:hover { color: var(--accent); }
 .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 25px; min-height: 105px; padding: 0 clamp(22px, 6.4vw, 110px); border-top: 1px solid var(--line); }
-.site-footer > span { color: #d1c5c8; font-size: 12px; }
+.footer-signoff { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; color: #d1c5c8; font-size: 12px; }
+.footer-signoff q { color: #ffd0dc; font-family: Georgia, 'Times New Roman', serif; font-size: 14px; font-style: italic; }
 .site-footer > a:last-child { color: #e5dadd; font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 600; }
 
 /* Motion uses the existing CSS approach. */
@@ -209,6 +231,8 @@ h2 { margin-bottom: 0; font-size: clamp(52px, 5.5vw, 88px); line-height: 1.04; l
 @keyframes corePulse { 0%, 100% { transform: rotate(-12deg) scale(1); box-shadow: 0 18px 70px #0009; } 50% { transform: rotate(-5deg) scale(1.07); box-shadow: 0 18px 85px #ec46756b; } }
 @keyframes heatPulse { from { transform: scale(.96); opacity: .72; } to { transform: scale(1.05); opacity: 1; } }
 @keyframes availabilityPulse { 0%, 100% { box-shadow: 0 0 0 6px #ffb9cc26; } 50% { box-shadow: 0 0 0 12px #ffb9cc0d; } }
+@keyframes moonDrift { from { translate: 0 0; opacity: .55; } to { translate: 8px -18px; opacity: .9; } }
+@keyframes starTwinkle { from { opacity: .3; scale: .7; } to { opacity: 1; scale: 1.25; } }
 .hero .eyebrow { animation: enter .7s .05s both; }
 .hero h1 { animation: enter .8s .12s both; }
 .hero-content > p { animation: enter .8s .2s both; }
@@ -243,6 +267,8 @@ h2 { margin-bottom: 0; font-size: clamp(52px, 5.5vw, 88px); line-height: 1.04; l
   .header-contact { grid-column: 2; grid-row: 1; }
   .hero { display: flex; flex-direction: column; align-items: stretch; min-height: 0; }
   .hero-glow { top: -285px; right: -200px; width: 680px; }
+  .cosmic-hero .moon-one { left: auto; right: 18%; top: 8%; }
+  .cosmic-hero .star-1 { left: auto; right: 42%; top: 5%; }
   .hero-content { padding: 95px 0 20px; }
   .hero h1 { font-size: clamp(62px, 10vw, 85px); }
   .hero-visual { width: min(65%, 430px); margin: 5px auto 93px; }
@@ -267,6 +293,11 @@ h2 { margin-bottom: 0; font-size: clamp(52px, 5.5vw, 88px); line-height: 1.04; l
   .hero h1 { font-size: clamp(40px, 11vw, 56px); }
   .hero-content > p { font-size: 14px; }
   .hero-visual { width: 84%; margin-bottom: 110px; }
+  .crescent { opacity: .55; }
+  .cosmic-hero .moon-one { right: 5%; top: 5%; }
+  .cosmic-hero .moon-two { right: 4%; bottom: 7%; }
+  .cosmic-contact .moon-one { right: 3%; top: 8%; }
+  .cosmic-contact .moon-two { right: 7%; bottom: 10%; }
   .hero-bottom { right: 22px; left: 22px; gap: 8px 12px; }
   .hero-bottom span:last-child { margin-left: 0; }
   h2, .section-heading h2, .about h2 { font-size: clamp(45px, 10vw, 58px); }
@@ -296,6 +327,7 @@ h2 { margin-bottom: 0; font-size: clamp(52px, 5.5vw, 88px); line-height: 1.04; l
   .contact > .availability { align-items: flex-start; margin-top: -10px; line-height: 1.6; }
   .availability span { margin-top: 7px; }
   .site-footer { flex-wrap: wrap; min-height: 105px; padding-top: 22px; padding-bottom: 22px; }
+  .footer-signoff { width: 100%; order: 3; }
 }
 @media (max-width: 400px) {
   .hero h1 { font-size: clamp(40px, 11vw, 44px); }

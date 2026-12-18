@@ -70,6 +70,13 @@ function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   return <span aria-hidden="true">{diagonal ? '↗' : '→'}</span>
 }
 
+function CosmicBackdrop({ variant }: { variant: 'hero' | 'contact' }) {
+  return <div className={`cosmic-layer cosmic-${variant}`} aria-hidden="true">
+    <span className="crescent moon-one" /><span className="crescent moon-two" />
+    {Array.from({ length: 7 }, (_, index) => <span className={`cosmic-star star-${index + 1}`} key={index}>✦</span>)}
+  </div>
+}
+
 function ProjectVisual({ kind, screenshot, name }: { kind: Project['visual']; screenshot?: string; name: string }) {
   if (screenshot) {
     return <div className={`visual project-screenshot visual-${kind}`}><img src={screenshot} alt={`${name} application screenshot`} loading="lazy" /></div>
@@ -117,6 +124,7 @@ export default function App() {
       <main id="main">
         <section className="hero section-wrap" aria-labelledby="hero-title">
           <div className="hero-glow" aria-hidden="true" />
+          <CosmicBackdrop variant="hero" />
           <div className="hero-content"><div className="eyebrow"><span className="eyebrow-dot" /> El hlal ilias <span className="eyebrow-rule" /> Full stack developer</div>
             <h1 id="hero-title">Building digital<br /><span>experiences</span> with<br />purpose<span className="accent-period">.</span></h1>
             <p>I&apos;m a full stack developer and computer science student at 1337, part of the 42 Network. I build across the web, systems, and infrastructure.</p>
@@ -138,10 +146,10 @@ export default function App() {
 
         <section className="skills section-wrap" id="skills" aria-labelledby="skills-title"><div className="section-heading"><div><p className="overline">04 / Toolkit</p><h2 id="skills-title">Tools I <span>work with.</span></h2></div><p>A practical toolkit shaped by building and shipping projects.</p></div><div className="skill-grid">{skills.map((skill, index) => <div className="skill-tile" data-heat key={skill}><span>{String(index + 1).padStart(2, '0')}</span><strong>{skill}</strong><i aria-hidden="true">↗</i></div>)}</div></section>
 
-        <section className="contact section-wrap" id="contact" aria-labelledby="contact-title"><p className="overline">05 / Contact</p><h2 id="contact-title">Have an idea?<br /><span>Let&apos;s talk.</span></h2><p>For projects, opportunities, or a good conversation about software, send me a message.</p><p className="availability"><span aria-hidden="true" />I&apos;m open to a new work experience to shape my knowledge.</p><a className="contact-email" href={`mailto:${email}`}>{email} <Arrow diagonal /></a><div className="contact-socials"><a href={github} target="_blank" rel="noopener noreferrer">GitHub <Arrow diagonal /></a><a href={linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <Arrow diagonal /></a></div></section>
+        <section className="contact section-wrap" id="contact" aria-labelledby="contact-title"><CosmicBackdrop variant="contact" /><p className="overline">05 / Contact</p><h2 id="contact-title">Have an idea?<br /><span>Let&apos;s talk.</span></h2><p>For projects, opportunities, or a good conversation about software, send me a message.</p><p className="availability"><span aria-hidden="true" />I&apos;m open to a new work experience to shape my knowledge.</p><a className="contact-email" href={`mailto:${email}`}>{email} <Arrow diagonal /></a><div className="contact-socials"><a href={github} target="_blank" rel="noopener noreferrer">GitHub <Arrow diagonal /></a><a href={linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <Arrow diagonal /></a></div></section>
       </main>
 
-      <footer className="site-footer"><a className="brand" href="#top" aria-label="Back to top">ELIAS<span>.</span></a><span>© {new Date().getFullYear()} El hlal ilias</span><a href="#top">Back to top ↑</a></footer>
+      <footer className="site-footer"><a className="brand" href="#top" aria-label="Back to top">ELIAS<span>.</span></a><div className="footer-signoff"><span>© {new Date().getFullYear()} El hlal ilias</span><q>the sky is the limit</q></div><a href="#top">Back to top ↑</a></footer>
     </div>
   </>
 }
