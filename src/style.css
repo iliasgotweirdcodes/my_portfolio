@@ -211,8 +211,7 @@ h2 { margin-bottom: 0; font-size: clamp(52px, 5.5vw, 88px); line-height: 1.04; l
 .contact::before { position: absolute; z-index: -1; right: -190px; bottom: -500px; width: min(850px, 90vw); aspect-ratio: 1; border-radius: 50%; content: ''; background: radial-gradient(circle, #a63360 0%, #451337 43%, #200e38 61%, transparent 72%); filter: blur(18px); opacity: .8; }
 .contact h2 { font-size: clamp(72px, 8.5vw, 138px); line-height: .95; }
 .contact > p:not(.overline) { max-width: 500px; margin: 31px 0 35px; color: var(--muted); font-size: 15px; line-height: 1.8; }
-.contact > .availability { display: flex; align-items: center; gap: 13px; max-width: 630px; margin: -8px 0 38px; border-left: 2px solid var(--accent); padding: 11px 18px; color: #fff1f4; background: #350d2ec9; font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 600; }
-.availability span { flex: 0 0 7px; width: 7px; height: 7px; border-radius: 50%; background: #ffb9cc; box-shadow: 0 0 0 6px #ffb9cc26; animation: availabilityPulse 2.5s ease-in-out infinite; }
+.contact > p.availability { max-width: 630px; margin: -8px 0 38px; }
 .contact-email { display: inline-flex; align-items: center; gap: 28px; max-width: 100%; border-bottom: 1px solid var(--accent); padding-bottom: 10px; color: #ffd0d9; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(22px, 2.5vw, 36px); overflow-wrap: anywhere; }
 .contact-email:hover { color: #fff; }
 .contact-email span { font-family: 'Space Grotesk', sans-serif; font-size: 25px; }
@@ -231,7 +230,6 @@ h2 { margin-bottom: 0; font-size: clamp(52px, 5.5vw, 88px); line-height: 1.04; l
 @keyframes planetTurn { to { transform: rotate(360deg); } }
 @keyframes corePulse { 0%, 100% { transform: rotate(-12deg) scale(1); box-shadow: 0 18px 70px #0009; } 50% { transform: rotate(-5deg) scale(1.07); box-shadow: 0 18px 85px #ad59ec88; } }
 @keyframes heatPulse { from { transform: scale(.96); opacity: .72; } to { transform: scale(1.05); opacity: 1; } }
-@keyframes availabilityPulse { 0%, 100% { box-shadow: 0 0 0 6px #ffb9cc26; } 50% { box-shadow: 0 0 0 12px #ffb9cc0d; } }
 @keyframes moonDrift { from { translate: 0 0; opacity: .55; } to { translate: 8px -18px; opacity: .9; } }
 @keyframes starTwinkle { from { opacity: .3; scale: .7; } to { opacity: 1; scale: 1.25; } }
 .hero .eyebrow { animation: enter .7s .05s both; }
