@@ -9,6 +9,7 @@ type Project = {
   description: string
   tools: string[]
   visual: 'teamroom' | 'minishell' | 'philosophers' | 'inception'
+  screenshot?: string
   href?: string
   status?: string
 }
@@ -52,13 +53,16 @@ const projects: Project[] = [
   },
 ]
 
-const skills = ['C', 'React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'Socket.IO', 'Docker', 'Linux', 'Git']
+const skills = ['C', 'C++', 'React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'Socket.IO', 'Docker', 'Linux', 'Git']
 
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   return <span aria-hidden="true">{diagonal ? '↗' : '→'}</span>
 }
 
-function ProjectVisual({ kind }: { kind: Project['visual'] }) {
+function ProjectVisual({ kind, screenshot, name }: { kind: Project['visual']; screenshot?: string; name: string }) {
+  if (screenshot) {
+    return <div className={`visual project-screenshot visual-${kind}`}><img src={screenshot} alt={`${name} application screenshot`} loading="lazy" /></div>
+  }
   if (kind === 'teamroom') {
     return <div className="visual visual-teamroom" aria-hidden="true">
       <div className="mock-dashboard">
@@ -79,7 +83,7 @@ function ProjectVisual({ kind }: { kind: Project['visual'] }) {
 
 function ProjectCard({ project }: { project: Project }) {
   return <article className="project-card">
-    <ProjectVisual kind={project.visual} />
+    <ProjectVisual kind={project.visual} screenshot={project.screenshot} name={project.name} />
     <div className="project-info">
       <div className="project-meta"><span>{project.number} / {project.subtitle}</span>{project.status && <span className="project-status">{project.status}</span>}</div>
       <div className="project-heading"><h3>{project.name}</h3>{project.href && <a href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.name} on GitHub`} className="project-arrow"><Arrow diagonal /></a>}</div>
