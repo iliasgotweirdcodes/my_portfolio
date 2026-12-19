@@ -116,7 +116,7 @@ export default function App() {
     <a className="skip-link" href="#main">Skip to content</a>
     <div className="site-shell" id="top" onPointerMove={trackHeat}>
       <header className="site-header">
-        <a className="brand" href="#top" aria-label="El hlal ilias, back to top">ELIAS<span>.</span></a>
+        <a className="brand" href="#top" aria-label="El Hlal Ilias, back to top">ELIAS<span>.</span></a>
         <nav aria-label="Main navigation"><a href="#work">Works</a><a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a></nav>
         <a className="header-contact" data-heat href={`mailto:${email}`}>Say hello <Arrow diagonal /></a>
       </header>
@@ -126,7 +126,7 @@ export default function App() {
           <div className="hero-glow" aria-hidden="true" />
           <CosmicBackdrop variant="hero" />
           <div className="hero-content">
-            <h1 id="hero-title"><span className="hero-name">El Hlal <em>Ilias</em><span className="accent-period">.</span></span><span className="hero-role">Full Stack Developer</span></h1>
+            <h1 id="hero-title"><span className="hero-name">EL HLAL ILIAS<span className="accent-period">.</span></span><span className="hero-role">Full Stack Developer</span></h1>
             <p className="hero-tagline">Building digital <em>experiences</em> with purpose.</p>
             <p>I&apos;m a full stack developer and computer science student at 1337, part of the 42 Network. I build across the web, systems, and infrastructure.</p>
             <div className="hero-actions"><a className="button button-primary" data-heat href="#work">Explore my work <Arrow diagonal /></a><a className="button button-ghost" data-heat href={`mailto:${email}`}>Get in touch <Arrow diagonal /></a></div>
@@ -141,7 +141,7 @@ export default function App() {
           <a className="inline-link" href={github} target="_blank" rel="noopener noreferrer">More on GitHub <Arrow diagonal /></a>
         </section>
 
-        <section className="about section-wrap" id="about" aria-labelledby="about-title"><div className="about-intro"><p className="overline">02 / About me</p><h2 id="about-title">A developer who likes to <span>go deeper.</span></h2></div><div className="about-copy"><p>I&apos;m El hlal ilias, a full stack developer and computer science student at <strong>1337 (42 Network)</strong>. My work brings together web applications, low-level programming, and infrastructure.</p><p>From real-time team tools to shells and containerized services, each project is a chance to understand a system and make it work better.</p><a className="inline-link" href={linkedin} target="_blank" rel="noopener noreferrer">Connect on LinkedIn <Arrow diagonal /></a></div></section>
+        <section className="about section-wrap" id="about" aria-labelledby="about-title"><div className="about-intro"><p className="overline">02 / About me</p><h2 id="about-title">A developer who likes to <span>go deeper.</span></h2></div><div className="about-copy"><p>I&apos;m El Hlal Ilias, a full stack developer and computer science student at <strong>1337 (42 Network)</strong>. My work brings together web applications, low-level programming, and infrastructure.</p><p>From real-time team tools to shells and containerized services, each project is a chance to understand a system and make it work better.</p><a className="inline-link" href={linkedin} target="_blank" rel="noopener noreferrer">Connect on LinkedIn <Arrow diagonal /></a></div></section>
 
         <section className="education section-wrap" id="education" aria-labelledby="education-title"><div className="education-heading"><p className="overline">03 / Education</p><h2 id="education-title">Learning by <span>building.</span></h2></div><div className="education-card" data-heat><span className="education-years">2024 — 2027</span><div><h3>1337 Coding School</h3><p>42 Network</p></div><span className="education-symbol" aria-hidden="true">↗</span></div></section>
 
@@ -150,7 +150,7 @@ export default function App() {
         <section className="contact section-wrap" id="contact" aria-labelledby="contact-title"><CosmicBackdrop variant="contact" /><p className="overline">05 / Contact</p><h2 id="contact-title">Have an idea?<br /><span>Let&apos;s talk.</span></h2><p>For projects, opportunities, or a good conversation about software, send me a message.</p><p className="availability">I&apos;m open to full stack opportunities where I can build useful software, solve real problems, and grow with a team.</p><a className="contact-email" href={`mailto:${email}`}>{email} <Arrow diagonal /></a><div className="contact-socials"><a href={github} target="_blank" rel="noopener noreferrer">GitHub <Arrow diagonal /></a><a href={linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <Arrow diagonal /></a></div></section>
       </main>
 
-      <footer className="site-footer"><a className="brand" href="#top" aria-label="Back to top">ELIAS<span>.</span></a><div className="footer-signoff"><span>© {new Date().getFullYear()} El hlal ilias</span><q>the sky is the limit</q></div><a href="#top">Back to top ↑</a></footer>
+      <footer className="site-footer"><a className="brand" href="#top" aria-label="Back to top">ELIAS<span>.</span></a><div className="footer-signoff"><span>© {new Date().getFullYear()} El Hlal Ilias</span><q>the sky is the limit</q></div><a href="#top">Back to top ↑</a></footer>
     </div>
   </>
 }
