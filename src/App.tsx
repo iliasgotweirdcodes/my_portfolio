@@ -19,16 +19,16 @@ type Project = {
 const projects: Project[] = [
   {
     number: '01',
-    name: 'ft_transcendence',
+    name: 'TeamRoom',
     subtitle: 'Full stack / Team project',
-    description: 'TeamRoom is a collaborative workspace for team planning and real-time communication. I worked on direct and team chat, presence, and Socket.IO delivery.',
+    description: 'A collaborative workspace for team planning and real-time communication. I worked on direct and team chat, presence, and Socket.IO delivery.',
     tools: ['React', 'Express', 'PostgreSQL', 'Socket.IO'],
     visual: 'teamroom',
     status: 'Private · Coming soon',
   },
   {
     number: '02',
-    name: 'Minishell',
+    name: 'Interactive Unix Shell',
     subtitle: 'Systems / Shell',
     description: 'An interactive Unix shell with custom parsing, variable expansion, pipelines, redirections, and built-in commands.',
     tools: ['C', 'Unix', 'Processes'],
@@ -37,7 +37,7 @@ const projects: Project[] = [
   },
   {
     number: '03',
-    name: 'Philosophers',
+    name: 'Concurrency Simulator',
     subtitle: 'Concurrency / Simulation',
     description: 'A dining philosophers simulation using POSIX threads and mutexes to coordinate shared resources.',
     tools: ['C', 'Pthreads', 'Mutexes'],
@@ -46,9 +46,9 @@ const projects: Project[] = [
   },
   {
     number: '04',
-    name: 'Inception',
+    name: 'Containerized Web Stack',
     subtitle: 'Infrastructure / DevOps',
-    description: 'A Docker Compose infrastructure with custom NGINX, WordPress, and MariaDB containers, secured with HTTPS and persistent storage.',
+    description: 'A web infrastructure setup with custom NGINX, WordPress, and MariaDB containers, secured with HTTPS and persistent storage.',
     tools: ['Docker', 'NGINX', 'MariaDB'],
     visual: 'inception',
     status: 'Private repository',
