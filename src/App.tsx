@@ -125,8 +125,9 @@ export default function App() {
         <section className="hero section-wrap" aria-labelledby="hero-title">
           <div className="hero-glow" aria-hidden="true" />
           <CosmicBackdrop variant="hero" />
-          <div className="hero-content"><div className="eyebrow"><span className="eyebrow-dot" /> El hlal ilias <span className="eyebrow-rule" /> Full stack developer</div>
-            <h1 id="hero-title">Building digital<br /><span>experiences</span> with<br />purpose<span className="accent-period">.</span></h1>
+          <div className="hero-content">
+            <h1 id="hero-title"><span className="hero-name">El Hlal <em>Ilias</em><span className="accent-period">.</span></span><span className="hero-role">Full Stack Developer</span></h1>
+            <p className="hero-tagline">Building digital <em>experiences</em> with purpose.</p>
             <p>I&apos;m a full stack developer and computer science student at 1337, part of the 42 Network. I build across the web, systems, and infrastructure.</p>
             <div className="hero-actions"><a className="button button-primary" data-heat href="#work">Explore my work <Arrow diagonal /></a><a className="button button-ghost" data-heat href={`mailto:${email}`}>Get in touch <Arrow diagonal /></a></div>
           </div>
