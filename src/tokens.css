@@ -1,0 +1,37 @@
+@import url("https://fonts.cdnfonts.com/css/pp-neue-montreal");
+@import url("https://fonts.cdnfonts.com/css/general-sans");
+@import url("https://fonts.cdnfonts.com/css/creato-display");
+
+:root {
+  --color-primary-wh: #F9F8F7;
+  --color-primary-bk: #101010;
+  --color-secondary: #7C7C7C;
+  --color-tertiary: #9A9A9A;
+  --color-quaternary: #EFEEED;
+  --color-line-black: #E4E4E4;
+  --color-line-white: #4E4E4E;
+  --color-accent-red: #e53e3e;
+  --color-accent-lightgreen: #bcd311;
+  --color-cursor: #10101050;
+  --color-cursor-ft: #F9F8F750;
+  --font-size-xsm: 12px;
+  --font-size-sm: 13px;
+  --font-size-primary-sm: 14px;
+  --font-size-primary: 15px;
+  --font-size-sd: 18px;
+  --font-size-sd-md: 24px;
+  --font-size-sd-lg: 34px;
+  --font-size-display-body: 42px;
+  --font-size-display-title-sm: 50px;
+  --font-size-display-title-md: 60px;
+  --font-size-display-title-lg: 68px;
+  --font-size-display-title-ex: 90px;
+  --font-size-display-title-ex-lg: 115px;
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-fast: .35s;
+  --motion-medium: .6s;
+  --motion-slow: 1s;
+  --surface: var(--color-primary-wh);
+  --text: var(--color-primary-bk);
+  --line: var(--color-line-black);
+}
