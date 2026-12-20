@@ -1,7 +1,5 @@
 .reveal{opacity:0;transform:translateY(120px);transition:opacity 1.5s ease,transform 1.5s ease}
 .reveal.active{opacity:1;transform:translateY(0)}
-@media(pointer:coarse),(prefers-reduced-motion:reduce){#mouse_cursor{display:none}}
-@media(pointer:coarse){html,body,*{cursor:auto!important}}
 @media(max-width:999px){
   .section-intro{padding:5em 0 3em}
   .about-layout,.skills-layout,.contact-layout{padding:5em 0}
@@ -14,7 +12,7 @@
   .theme-switch button[aria-pressed="true"] i{padding:.25em;background:var(--color-primary-bk);color:var(--color-primary-wh);border-radius:.3em}
   .theme-word{display:none}
   .theme-switch i{display:inline-block;font-size:var(--font-size-sd)}
-  .floating-nav{top:calc(100vh - 4.5em);margin-top:4em}
+  .floating-nav{margin-top:4em}
   .floating-nav ul{gap:14px;padding:10px 16px}
   .floating-nav a{font-size:16px}
   .hero-top{padding-top:10em;padding-bottom:4.5em}
@@ -27,12 +25,8 @@
   .section-intro p,.about-copy,.skill-list,.contact-actions{margin-top:2em}
   .work-controls{align-items:start;flex-direction:column}
   .project-grid{gap:5em}
-  .project-row{grid-template-columns:2em 1fr;gap:.4em;padding:.7em 0}
-  .project-row span:last-child{grid-column:2}
-  .project-visual{aspect-ratio:1.15}
   .project-title h3{font-size:var(--font-size-sd-lg)}
-  .view-list .project-details{display:block;padding:1em 0 2em}
-  .view-list .project-tools{margin-top:1em}
+  .project-meta{flex-wrap:wrap}
   .education-entry{margin-top:2em}
   .works-table-row{grid-template-columns:2em 1fr}
   .works-table-row span:last-child{grid-column:2}
@@ -40,10 +34,6 @@
   .contact-address a{font-size:var(--font-size-sd-md)}
   .contact-links{flex-wrap:wrap}
   .contact-links a:last-child{margin-left:0}
-  .teamroom-board{width:90%}
-  .teamroom-main>strong{font-size:var(--font-size-sm)}
-  .teamroom-chat{font-size:var(--font-size-xsm)}
-  .stack-diagram{width:80%}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

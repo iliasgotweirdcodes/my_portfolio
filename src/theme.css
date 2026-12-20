@@ -5,4 +5,3 @@
 .dark-theme .theme-switch button[aria-pressed="true"]{color:var(--color-primary-wh)}
 .dark-theme .theme-switch button:not([aria-pressed="true"]){color:var(--color-tertiary)}
 .dark-theme .theme-switch button[aria-pressed="true"] i{background:var(--color-primary-wh);color:var(--color-primary-bk)}
-.dark-theme .project-row:hover{color:var(--color-primary-bk)}
