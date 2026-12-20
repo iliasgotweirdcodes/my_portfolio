@@ -1,6 +1,5 @@
 .dark-theme{--surface:var(--color-primary-bk);--text:var(--color-primary-wh);--line:var(--color-line-white);color-scheme:dark}
-.dark-theme .hero-logo svg{filter:invert(1) brightness(2)}
-.dark-theme .floating-nav ul::before{background:var(--color-cursor-ft)}
 .dark-theme .theme-switch button[aria-pressed="true"]{color:var(--color-primary-wh)}
 .dark-theme .theme-switch button:not([aria-pressed="true"]){color:var(--color-tertiary)}
+.dark-theme .theme-switch button[aria-pressed="true"] i{background:var(--color-primary-wh);color:var(--color-primary-bk)}
 .dark-theme .project-row:hover{color:var(--color-primary-bk)}
