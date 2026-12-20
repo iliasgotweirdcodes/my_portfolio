@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
-import ShellDemo from './ShellDemo'
-import Cub3DGame from './Cub3DGame'
+import { OriginalMazeDemo, OriginalMinishellDemo } from './OriginalDemos'
 
 const github = 'https://github.com/iliasgotweirdcodes'
 const linkedin = 'https://www.linkedin.com/in/ilias-el-hlal-5ab9a024a/'
@@ -10,9 +9,9 @@ type Project = { number: string; name: string; subtitle: string; description: st
 const projects: Project[] = [
   { number: '01', name: 'TeamRoom', subtitle: 'Full stack / Team project', description: 'A collaborative workspace for team planning and real-time communication. I worked on direct and team chat, presence, and Socket.IO delivery.', tools: ['React', 'Express', 'PostgreSQL', 'Socket.IO'], visual: 'teamroom', href: 'https://github.com/abdelilahromani/ft_transcendence', status: 'Public on GitHub' },
   { number: '02', name: 'Interactive Unix Shell', subtitle: 'Systems / Shell', description: 'An interactive Unix shell with custom parsing, variable expansion, pipelines, redirections, and built-in commands.', tools: ['C', 'Unix', 'Processes'], visual: 'shell', href: `${github}/minishell` },
-  { number: '03', name: 'cub3D', subtitle: 'Graphics / Raycasting game', description: 'A first-person maze game built in C with MiniLibX. Rays project a 2D map into a 3D view with walls, doors, movement, and a minimap. Play the browser adaptation below.', tools: ['C', 'MiniLibX', 'Raycasting'], visual: 'cub', href: `${github}/CUB_3D`, status: 'Public on GitHub' },
+  { number: '03', name: 'Raycasting Maze', subtitle: 'Graphics / First-person game', description: 'A first-person maze game built in C with MiniLibX. Rays project a 2D map into a 3D view with textured walls, doors, movement, and a minimap.', tools: ['C', 'MiniLibX', 'Raycasting'], visual: 'cub', href: `${github}/CUB_3D`, status: 'Public on GitHub' },
   { number: '04', name: 'Concurrency Simulator', subtitle: 'Concurrency / Simulation', description: 'A dining philosophers simulation using POSIX threads and mutexes to coordinate shared resources.', tools: ['C', 'Pthreads', 'Mutexes'], visual: 'concurrency', href: `${github}/philosophers` },
-  { number: '05', name: 'Containerized Web Stack', subtitle: 'Infrastructure / DevOps', description: 'A web infrastructure setup with custom NGINX, WordPress, and MariaDB containers, secured with HTTPS and persistent storage.', tools: ['Docker', 'NGINX', 'MariaDB'], visual: 'stack', status: 'Private repository' },
+  { number: '05', name: 'Inception', subtitle: 'Infrastructure / DevOps', description: 'A Docker Compose web stack built from custom NGINX, WordPress, and MariaDB images, served over HTTPS with persistent storage.', tools: ['Docker', 'NGINX', 'MariaDB'], visual: 'stack', href: `${github}/inception`, status: 'Public on GitHub' },
 ]
 const skills = ['C', 'C++', 'Python', 'React', 'TypeScript', 'Node.js', 'Express', 'NestJS', 'PostgreSQL', 'Socket.IO', 'Docker', 'Linux', 'Git']
 const Arrow = () => <span aria-hidden="true">↗</span>
@@ -28,8 +27,8 @@ function initialTheme(): Theme {
 function ProjectVisual({ kind }: { kind: string }) {
   return <div className={`project-visual visual-${kind}`} aria-hidden="true">
     {kind === 'teamroom' && <div className="teamroom-board"><div className="teamroom-rail">t.<i /><i /><i /></div><div className="teamroom-main"><small>TEAMROOM / WORKSPACE</small><strong>Good morning, team.</strong><div className="teamroom-columns"><span>To do<i /><i /></span><span>In progress<i /><i /></span><span>Done<i /><i /></span></div></div><div className="teamroom-chat">Team chat<span>Let’s build something great.</span><span>On it! ↗</span></div></div>}
-    {kind === 'shell' && <div className="terminal"><div className="terminal-bar"><span>● ● ●</span><span>minishell</span><span>⌘</span></div><div className="terminal-body"><p><em>$</em> echo "hello, world"</p><p>hello, world</p><p><em>$</em> ls -la | grep .c</p><p>minishell.c</p><p><em>$</em> ▮</p></div></div>}
-    {kind === 'cub' && <div className="cub-art"><div className="cub-art-ceiling" /><div className="cub-art-back" /><div className="cub-art-left" /><div className="cub-art-right" /><div className="cub-art-floor" /><span>CUB3D / RAYCASTING</span></div>}
+    {kind === 'shell' && <div className="terminal"><div className="terminal-bar"><span>● ● ●</span><span>minishell</span><span>⌘</span></div><div className="terminal-body"><p><em>minishell&gt;</em> echo "Hello, world!"</p><p>Hello, world!</p><p><em>minishell&gt;</em> echo "Hi, $NAME"</p><p>Hi, Ilias</p><p><em>minishell&gt;</em> ▮</p></div></div>}
+    {kind === 'cub' && <img className="cub-original-visual" src="/raycasting-maze-poster.jpg" alt="" />}
     {kind === 'concurrency' && <div className="orbit"><div>THREADS<br />&amp; MUTEXES</div>{[1, 2, 3, 4, 5].map(n => <span className={`seat seat-${n}`} key={n}>{n}</span>)}</div>}
     {kind === 'stack' && <div className="stack-diagram"><div><small>01 / PROXY</small><strong>NGINX</strong></div><div><small>02 / APPLICATION</small><strong>WordPress</strong></div><div><small>03 / DATABASE</small><strong>MariaDB</strong></div></div>}
   </div>
@@ -41,8 +40,8 @@ function ProjectCard({ project, view }: { project: Project; view: 'grid' | 'list
     {view !== 'list' && (project.visual === 'teamroom' ? <div className="teamroom-video"><video controls preload="metadata" playsInline poster="/teamroom-poster.jpg" aria-label="TeamRoom project demonstration"><source src="/teamroom-demo.mp4" type="video/mp4" />Your browser does not support video playback.</video></div> : project.href ? <a className="project-visual-link" href={project.href} target="_blank" rel="noopener noreferrer" aria-label={'View ' + project.name + ' on GitHub'} data-text="View project"><ProjectVisual kind={project.visual} /><span className="visual-hover" aria-hidden="true">View project <Arrow /></span></a> : <ProjectVisual kind={project.visual} />)}
     <div className="project-details"><div className="project-meta"><span>{project.number} / {project.subtitle}</span><span>{project.status ?? 'View project'}</span></div><div className="project-title"><h3>{project.name}</h3>{project.href && <a className="project-open" href={project.href} target="_blank" rel="noopener noreferrer" aria-label={'View ' + project.name + ' on GitHub'} data-text="View project"><Arrow /></a>}</div><p>{project.description}</p><div className="project-tools" aria-label="Technologies used">{project.tools.map(tool => <span key={tool}>{tool}</span>)}</div>{view === 'list' && project.href && <a className="project-list-link" href={project.href} target="_blank" rel="noopener noreferrer">View repository <Arrow /></a>}</div>
     {project.visual === 'teamroom' && view === 'list' && <div className="teamroom-video"><video controls preload="metadata" playsInline poster="/teamroom-poster.jpg" aria-label="TeamRoom project demonstration"><source src="/teamroom-demo.mp4" type="video/mp4" />Your browser does not support video playback.</video></div>}
-    {project.visual === 'shell' && <ShellDemo />}
-    {project.visual === 'cub' && <Cub3DGame />}
+    {project.visual === 'shell' && <OriginalMinishellDemo />}
+    {project.visual === 'cub' && <OriginalMazeDemo />}
   </article>
 }
 
