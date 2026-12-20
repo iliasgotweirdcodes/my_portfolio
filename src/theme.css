@@ -1,4 +1,7 @@
 .dark-theme{--surface:var(--color-primary-bk);--text:var(--color-primary-wh);--line:var(--color-line-white);color-scheme:dark}
+.dark-theme .floating-nav ul{background:#2E2E2E}
+.dark-theme .floating-nav a{color:var(--color-tertiary);opacity:1}
+.dark-theme .floating-nav a:hover,.dark-theme .floating-nav a[aria-current]{color:var(--color-primary-wh);opacity:1}
 .dark-theme .theme-switch button[aria-pressed="true"]{color:var(--color-primary-wh)}
 .dark-theme .theme-switch button:not([aria-pressed="true"]){color:var(--color-tertiary)}
 .dark-theme .theme-switch button[aria-pressed="true"] i{background:var(--color-primary-wh);color:var(--color-primary-bk)}
