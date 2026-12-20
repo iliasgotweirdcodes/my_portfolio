@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react'
+
 const github = 'https://github.com/iliasgotweirdcodes'
 const linkedin = 'https://www.linkedin.com/in/ilias-el-hlal-5ab9a024a/'
 const email = 'iliaselhlal1@gmail.com'
@@ -9,8 +11,16 @@ const projects: Project[] = [
   { number: '03', name: 'Concurrency Simulator', subtitle: 'Concurrency / Simulation', description: 'A dining philosophers simulation using POSIX threads and mutexes to coordinate shared resources.', tools: ['C', 'Pthreads', 'Mutexes'], visual: 'concurrency', href: `${github}/philosophers` },
   { number: '04', name: 'Containerized Web Stack', subtitle: 'Infrastructure / DevOps', description: 'A web infrastructure setup with custom NGINX, WordPress, and MariaDB containers, secured with HTTPS and persistent storage.', tools: ['Docker', 'NGINX', 'MariaDB'], visual: 'stack', status: 'Private repository' },
 ]
-const skills = ['C', 'C++', 'React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'Socket.IO', 'Docker', 'Linux', 'Git']
+const skills = ['C', 'C++', 'Python', 'React', 'TypeScript', 'Node.js', 'Express', 'NestJS', 'PostgreSQL', 'Socket.IO', 'Docker', 'Linux', 'Git']
 const Arrow = () => <span aria-hidden="true">↗</span>
+
+type Theme = 'day' | 'night'
+
+function initialTheme(): Theme {
+  const saved = window.localStorage.getItem('portfolio-theme')
+  if (saved === 'day' || saved === 'night') return saved
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day'
+}
 
 function ProjectVisual({ kind }: { kind: string }) {
   return <div className={`project-visual visual-${kind}`} aria-hidden="true">
@@ -26,10 +36,18 @@ function ProjectCard({ project }: { project: Project }) {
 }
 
 export default function App() {
+  const [theme, setTheme] = useState<Theme>(initialTheme)
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'night' ? '#171a16' : '#f4f4ef')
+    window.localStorage.setItem('portfolio-theme', theme)
+  }, [theme])
+
   return <><a className="skip-link" href="#main">Skip to content</a><div className="site-shell" id="top">
-    <header className="site-header"><a className="brand" href="#top" aria-label="El Hlal Ilias, back to top">El Hlal Ilias<span>.</span></a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav><a className="header-email" href={`mailto:${email}`}>Let&apos;s talk <Arrow /></a></header>
+    <header className="site-header"><div className="header-top"><span className="header-location">Khouribga, Morocco</span><span className="header-role">Full Stack Developer</span><div className="theme-switch" role="group" aria-label="Color theme"><button type="button" aria-pressed={theme === 'day'} onClick={() => setTheme('day')}>Daytime</button><button type="button" aria-pressed={theme === 'night'} onClick={() => setTheme('night')}>Nighttime</button></div></div><div className="header-bottom"><a className="header-identity" href="#top">El Hlal Ilias <span aria-hidden="true">©</span></a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav></div></header>
     <main id="main">
-      <section className="hero page-gutter" aria-labelledby="hero-title"><div className="hero-topline"><span>Portfolio / 2026</span><span>Khouribga, Morocco</span></div><div className="hero-main"><div><span className="eyebrow">Hello, I&apos;m Ilias <span aria-hidden="true">✳</span></span><h1 id="hero-title">Building digital<br /><em>experiences</em> with purpose.</h1></div><p>I&apos;m a full stack developer and computer science student at 1337, part of the 42 Network. I build across the web, systems, and infrastructure.</p></div><div className="hero-bottom"><span>Full Stack Developer / AI Enthusiast</span><a href="#work">Explore selected work <span aria-hidden="true">↓</span></a></div></section>
+      <section className="hero page-gutter" aria-labelledby="hero-title"><div className="hero-intro"><span className="eyebrow">A little introduction</span><p>Hello, I&apos;m a full stack developer based in Khouribga, Morocco.</p></div><div className="hero-main"><h1 id="hero-title"><span>El Hlal</span> <span>Ilias</span><sup aria-hidden="true">©</sup></h1><p>I&apos;m a full stack developer and computer science student at 1337, part of the 42 Network. I build across the web, systems, and infrastructure.</p></div><div className="hero-bottom"><span>Portfolio / 2026</span><a href="#work">Explore selected work <span aria-hidden="true">↓</span></a></div></section>
       <section className="work page-gutter" id="work" aria-labelledby="work-title"><div className="section-topline"><span>01 / Work</span><span>Selected projects (04)</span></div><div className="section-intro"><h2 id="work-title">Selected <em>work.</em></h2><p>A few projects from my work across full stack development, systems, concurrency, and infrastructure.</p></div><div className="project-grid">{projects.map(project => <ProjectCard project={project} key={project.number} />)}</div><a className="text-link more-work" href={github} target="_blank" rel="noopener noreferrer">Explore more on GitHub <Arrow /></a></section>
       <section className="about page-gutter" id="about" aria-labelledby="about-title"><div className="section-topline"><span>02 / About</span><span>A little more about me</span></div><div className="about-layout"><h2 id="about-title">Curious about how<br /><em>things work.</em></h2><div className="about-copy"><p>I&apos;m El Hlal Ilias, a full stack developer and computer science student at <strong>1337 (42 Network)</strong>. My work brings together web applications, low-level programming, and infrastructure.</p><p>From real-time team tools to shells and containerized services, each project is a chance to understand a system and make it work better.</p><a className="text-link" href={linkedin} target="_blank" rel="noopener noreferrer">Connect on LinkedIn <Arrow /></a></div></div><div className="education" id="education"><div><span className="eyebrow">Education</span><h3>Learning by building.</h3></div><div className="education-entry"><span>2024 — Present</span><div><strong>1337 Coding School</strong><p>42 Network · Common Core completed in 2026</p></div></div></div></section>
       <section className="skills page-gutter" id="skills" aria-labelledby="skills-title"><div className="section-topline"><span>03 / Skills</span><span>My toolkit</span></div><div className="skills-layout"><div><h2 id="skills-title">Tools I<br /><em>work with.</em></h2><p>A practical toolkit shaped by building and shipping projects.</p></div><div className="skill-list">{skills.map((skill, index) => <div className="skill-item" key={skill}><span>{String(index + 1).padStart(2, '0')}</span><strong>{skill}</strong></div>)}</div></div></section>
