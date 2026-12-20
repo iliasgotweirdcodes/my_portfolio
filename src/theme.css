@@ -1,6 +1,10 @@
 .dark-theme{--surface:var(--color-primary-bk);--text:var(--color-primary-wh);--line:var(--color-line-white);color-scheme:dark}
 .dark-theme .floating-nav ul{background:#343434;box-shadow:0 12px 28px #0005}
+.dark-theme .floating-nav.is-scrolled ul{background:transparent;box-shadow:none}
+.dark-theme .floating-nav.is-scrolled:hover ul,.dark-theme .floating-nav.is-scrolled:focus-within ul{background:#343434;box-shadow:0 12px 28px #0005}
 .dark-theme .floating-nav a{color:#a8a8a8;opacity:1}
+.dark-theme .floating-nav.is-scrolled a{color:#b8b8b8}
+.dark-theme .floating-nav.is-scrolled a:hover,.dark-theme .floating-nav.is-scrolled a[aria-current]{color:#fff}
 .dark-theme .floating-nav a:hover,.dark-theme .floating-nav a[aria-current]{color:var(--color-primary-wh);opacity:1}
 .dark-theme .theme-switch button[aria-pressed="true"]{color:var(--color-primary-wh)}
 .dark-theme .theme-switch button:not([aria-pressed="true"]){color:var(--color-tertiary)}

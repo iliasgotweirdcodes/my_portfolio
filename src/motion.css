@@ -12,7 +12,6 @@
   .theme-switch button[aria-pressed="true"] i{padding:.25em;background:var(--color-primary-bk);color:var(--color-primary-wh);border-radius:.3em}
   .theme-word{display:none}
   .theme-switch i{display:inline-block;font-size:var(--font-size-sd)}
-  .floating-nav{margin-top:4em}
   .floating-nav ul{gap:14px;padding:10px 16px}
   .floating-nav a{font-size:16px}
   .hero-top{padding-top:10em;padding-bottom:4.5em}

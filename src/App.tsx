@@ -40,7 +40,8 @@ export default function App() {
   const [theme, setTheme] = useState<Theme>(initialTheme)
   const [view, setView] = useState<'grid' | 'list' | 'full'>('grid')
   const [activeSection, setActiveSection] = useState('work')
-  const [navVisible, setNavVisible] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const [navTop, setNavTop] = useState(80)
   const [headerOnContact, setHeaderOnContact] = useState(false)
 
   useEffect(() => {
@@ -51,6 +52,7 @@ export default function App() {
 
   useEffect(() => {
     const updateActiveSection = () => {
+      setScrolled(window.scrollY > 16)
       const current = ['work', 'about', 'skills', 'contact'].reduce((active, id) => {
         const section = document.getElementById(id)
         return section && section.getBoundingClientRect().top <= window.innerHeight * 0.45 ? id : active
@@ -59,14 +61,20 @@ export default function App() {
       const contact = document.getElementById('contact')?.getBoundingClientRect()
       const headerHeight = document.querySelector('.site-header')?.getBoundingClientRect().height ?? 68
       setHeaderOnContact(Boolean(contact && contact.top <= headerHeight && contact.bottom > 0))
-      const nav = document.querySelector('.floating-nav')
-      const navRect = nav?.getBoundingClientRect()
-      const blockers = document.querySelectorAll('.hero-top,.hero-bio,.section-intro,.work-controls,.project-card,.about-layout,.education,.works-table,.skills-layout,.contact,.site-footer')
-      const overlapsContent = navRect && Array.from(blockers).some(element => {
-        const rect = element.getBoundingClientRect()
-        return rect.left < navRect.right + 16 && rect.right > navRect.left - 16 && rect.top < navRect.bottom + 16 && rect.bottom > navRect.top - 16
-      })
-      setNavVisible(Boolean(navRect && navRect.top >= headerHeight + 16 && navRect.bottom <= window.innerHeight - 12 && !overlapsContent))
+      const navRect = document.querySelector('.floating-nav')?.getBoundingClientRect()
+      if (navRect) {
+        const top = window.scrollY <= 16 ? headerHeight + 16 : 16
+        const bottom = window.innerHeight - navRect.height - 16
+        const obstacles = Array.from(document.querySelectorAll('.hero-intro p,.hero-name,.hero-bio p,.section-topline span,.section-intro h2,.section-intro p,.work-controls a,.view-mode button,.project-meta span,.project-title h3,.project-title a,.project-details>p,.project-tools span,.showcase-frame,.showcase-link,.about-layout h2,.about-copy p,.about-copy a,.education h3,.education-entry,.works-table-row span,.skills-layout h2,.skills-layout p,.skill-item strong,.contact-layout h2,.contact-layout p,.contact-actions a,.contact-address,.contact-links a,.site-footer span'))
+          .map(element => element.getBoundingClientRect())
+          .filter(rect => rect.left < navRect.right + 12 && rect.right > navRect.left - 12 && rect.bottom > top && rect.top < window.innerHeight)
+        const candidates = [top, bottom, ...obstacles.flatMap(rect => [rect.bottom + 12, rect.top - navRect.height - 12, rect.bottom, rect.top - navRect.height])]
+          .filter(y => y >= top && y <= bottom)
+          .sort((a, b) => b - a)
+        const clear = (y: number, gap: number) => obstacles.every(rect => rect.bottom + gap <= y || rect.top - gap >= y + navRect.height)
+        const candidate = window.scrollY <= 16 ? top : candidates.find(y => clear(y, 12)) ?? candidates.find(y => clear(y, 0))
+        setNavTop(Math.round(candidate ?? top))
+      }
     }
     updateActiveSection()
     window.addEventListener('scroll', updateActiveSection, { passive: true })
@@ -120,11 +128,11 @@ export default function App() {
   }, [])
 
   return <><a className="skip-link" href="#main">Skip to content</a><div className="site-shell" id="top">
-    <header className={`site-header${headerOnContact ? ' on-contact' : ''}`}><span className="header-location">Khouribga, Morocco</span><div className="header-identity"><span>El Hlal Ilias</span><span>Full Stack Developer</span></div><div className="theme-switch" role="group" aria-label="Color theme"><button type="button" aria-pressed={theme === 'day'} onClick={() => setTheme('day')}><span className="theme-word">Daytime</span><i className="ri-sun-fill" aria-hidden="true" /></button><button type="button" aria-pressed={theme === 'night'} onClick={() => setTheme('night')}><span className="theme-word">Nighttime</span><i className="ri-contrast-2-fill" aria-hidden="true" /></button></div></header>
+    <header className={`site-header${headerOnContact ? ' on-contact' : ''}${scrolled ? ' is-scrolled' : ''}`} inert={scrolled}><span className="header-location">Khouribga, Morocco</span><div className="header-identity"><span>El Hlal Ilias</span><span>Full Stack Developer</span></div><div className="theme-switch" role="group" aria-label="Color theme"><button type="button" aria-pressed={theme === 'day'} onClick={() => setTheme('day')}><span className="theme-word">Daytime</span><i className="ri-sun-fill" aria-hidden="true" /></button><button type="button" aria-pressed={theme === 'night'} onClick={() => setTheme('night')}><span className="theme-word">Nighttime</span><i className="ri-contrast-2-fill" aria-hidden="true" /></button></div></header>
     <main id="main">
       <section className="hero hero-top page-gutter" aria-labelledby="hero-title"><div className="hero-intro reveal"><p>Hello, I&apos;m a full stack developer based in Khouribga, Morocco.</p></div><div className="hero-main"><h1 id="hero-title" className="hero-name" aria-label="El Hlal Ilias"><span className="hero-wordmark">El Hlal Ilias</span><sup aria-hidden="true">©</sup></h1></div></section>
       <div className="hero-bio page-gutter"><p>I&apos;m a full stack developer and computer science student at 1337, part of the 42 Network. I build across the web, systems, and infrastructure.</p></div>
-      <nav className={`floating-nav${navVisible ? ' is-visible' : ''}`} aria-label="Section navigation" aria-hidden={!navVisible} inert={!navVisible}><ul><li><a href="#work" aria-current={activeSection === 'work' ? 'location' : undefined}>Work</a></li><li><a href="#about" aria-current={activeSection === 'about' ? 'location' : undefined}>About</a></li><li><a href="#skills" aria-current={activeSection === 'skills' ? 'location' : undefined}>Skills</a></li><li><a href="#contact" aria-current={activeSection === 'contact' ? 'location' : undefined}>Contact</a></li></ul></nav>
+      <div className="floating-nav-slot"><nav className={`floating-nav${scrolled ? ' is-scrolled' : ''}`} style={{ top: navTop }} aria-label="Section navigation"><ul><li><a href="#work" aria-current={activeSection === 'work' ? 'location' : undefined}>Work</a></li><li><a href="#about" aria-current={activeSection === 'about' ? 'location' : undefined}>About</a></li><li><a href="#skills" aria-current={activeSection === 'skills' ? 'location' : undefined}>Skills</a></li><li><a href="#contact" aria-current={activeSection === 'contact' ? 'location' : undefined}>Contact</a></li></ul></nav></div>
       <div className="hero-middle"><section className="work page-gutter" id="work" aria-labelledby="work-title"><div className="section-topline"><span>01 / Work</span><span>Selected projects ({String(projects.length).padStart(2, '0')})</span></div><div className="section-intro reveal"><h2 id="work-title">Selected <em>work.</em></h2><p>A few projects from my work across full stack development, systems, concurrency, and infrastructure.</p></div><div className="work-controls"><div className="social-contact-btn-wrapper"><a href={github} target="_blank" rel="noopener noreferrer" data-text="GitHub">GitHub <Arrow /></a><a href={linkedin} target="_blank" rel="noopener noreferrer" data-text="LinkedIn">LinkedIn <Arrow /></a></div><div className="view-mode" role="group" aria-label="Project view">{(['grid', 'list', 'full'] as const).map(mode => <button type="button" className={view === mode ? 'is-active' : ''} aria-pressed={view === mode} onClick={() => setView(mode)} key={mode}>{mode[0].toUpperCase() + mode.slice(1)}</button>)}</div></div><div className={'project-grid view-' + view}>{projects.map(project => <ProjectCard project={project} key={project.number} />)}</div><a className="text-link more-work" href={github} target="_blank" rel="noopener noreferrer" data-text="GitHub">Explore more on GitHub <Arrow /></a></section>
       <section className="about page-gutter" id="about" aria-labelledby="about-title"><div className="section-topline"><span>02 / About</span><span>A little more about me</span></div><div className="about-layout"><h2 id="about-title">Curious about how<br /><em>things work.</em></h2><div className="about-copy"><p>I&apos;m El Hlal Ilias, a full stack developer and computer science student at <strong>1337 (42 Network)</strong>. My work brings together web applications, low-level programming, and infrastructure.</p><p>From real-time team tools to shells and containerized services, each project is a chance to understand a system and make it work better.</p><a className="text-link" href={linkedin} target="_blank" rel="noopener noreferrer">Connect on LinkedIn <Arrow /></a></div></div><div className="education" id="education"><div><span className="eyebrow">Education</span><h3>Learning by building.</h3></div><div className="education-entry"><span>2024 — Present</span><div><strong>1337 Coding School</strong><p>42 Network · Common Core completed in 2026</p></div></div></div><div className="works-table reveal">{projects.map(project => <div className="works-table-row" key={project.number}><span>{project.number}</span><span>{project.name}</span><span>{project.subtitle}</span></div>)}</div></section>
       <section className="skills page-gutter" id="skills" aria-labelledby="skills-title"><div className="section-topline"><span>03 / Skills</span><span>My toolkit</span></div><div className="skills-layout"><div><h2 id="skills-title">Tools I<br /><em>work with.</em></h2><p>A practical toolkit shaped by building and shipping projects.</p></div><div className="skill-list">{skills.map((skill, index) => <div className="skill-item" key={skill}><span>{String(index + 1).padStart(2, '0')}</span><strong>{skill}</strong></div>)}</div></div></section>
