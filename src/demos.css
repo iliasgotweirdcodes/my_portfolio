@@ -1,14 +1,15 @@
+.project-media{min-width:0}
 .showcase-frame{position:relative;isolation:isolate;width:100%;margin-top:2em;overflow:hidden;border-radius:.3em;background:#101817}
 .showcase-video{aspect-ratio:2/1}
 .showcase-teamroom{aspect-ratio:16/9}
 .showcase-shell{aspect-ratio:1200/650}
 .showcase-frame video{display:block;width:100%;height:100%;object-fit:contain;background:#101817}
-.showcase-output{width:100%;min-height:27em;max-height:34em;margin:0;padding:2em 2em 4em;overflow:auto;color:#e5eee6;background:#101817;font:clamp(12px,1.45vw,18px)/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap}
+.showcase-output{width:100%;min-height:27em;max-height:34em;margin:0;padding:2em;overflow:auto;color:#e5eee6;background:#101817;font:clamp(12px,1.45vw,18px)/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap}
 .showcase-stack .showcase-output{color:#dce6e9;background:#17232b}
-.showcase-link{position:absolute;right:1.2em;bottom:1.2em;z-index:2;display:inline-flex;align-items:center;gap:.4em;padding:.25em .15em;color:#f8f8f3;font-size:var(--font-size-sm);text-shadow:0 1px 5px #000,0 0 12px #000;opacity:.72;transition:opacity .2s ease,color .2s ease}
-.showcase-link:hover,.showcase-link:focus-visible{color:#fff;opacity:1}
-.showcase-video .showcase-link{bottom:3.7em}
+.showcase-action{display:flex;justify-content:flex-end;align-items:center;min-height:3.2em;padding-top:.7em}
+.showcase-link{display:inline-flex;align-items:center;gap:.4em;color:var(--text);font-size:var(--font-size-sm);opacity:.65;transition:opacity .2s ease,color .2s ease}
+.showcase-link:hover,.showcase-link:focus-visible{opacity:1}
 .view-list .showcase-frame{margin-top:0}
 .view-full .showcase-frame{aspect-ratio:16/9}
 @media(max-width:999px){.view-list .project-card{display:block}.view-list .showcase-frame{margin-top:2em}}
-@media(max-width:743px){.showcase-frame{margin-top:1.6em}.showcase-shell,.view-full .showcase-shell{aspect-ratio:1}.showcase-output{min-height:22em;max-height:28em;padding:1.3em 1.1em 4em;font-size:11px}.showcase-link{right:.8em;bottom:.8em}.showcase-video .showcase-link{bottom:3.4em}.view-list .showcase-frame{margin-top:1.6em}}
+@media(max-width:743px){.showcase-frame{margin-top:1.6em}.showcase-shell,.view-full .showcase-shell{aspect-ratio:1}.showcase-output{min-height:22em;max-height:28em;padding:1.3em 1.1em;font-size:11px}.view-list .showcase-frame{margin-top:1.6em}}

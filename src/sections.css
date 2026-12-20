@@ -60,7 +60,7 @@
 .contact-address{display:flex;flex-direction:column;gap:.7em;margin-top:3em}
 .contact-address span{color:var(--color-tertiary);font-size:var(--font-size-sm)}
 .contact-address a{font-size:var(--font-size-display-body);overflow-wrap:anywhere}
-.contact-links{display:flex;gap:2em;padding:1.5em 0;border-top:1px solid var(--color-line-white)}
+.contact-links{display:flex;gap:2em;padding:1.5em 0}
 .contact-links a{font-size:var(--font-size-primary-sm);opacity:.6}
 .contact-links a:hover{opacity:1}
 .contact-links a:last-child{margin-left:auto}

@@ -59,10 +59,12 @@ export default function ProjectShowcase({ kind, href, name }: { kind: ShowcaseKi
     ? { ...videos.shell!, src: '/minishell-original-mobile.mp4', poster: '/minishell-poster-mobile.jpg' }
     : videos[kind]
   const autoplay = (kind === 'shell' || kind === 'cub') && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  return <div className={`showcase-frame showcase-${kind}${video ? ' showcase-video' : ''}`}>
-    {video
-      ? <video key={video.src} controls preload="metadata" playsInline autoPlay={autoplay} muted={autoplay} loop={kind === 'shell' || kind === 'cub'} poster={video.poster} aria-label={video.label}><source src={video.src} type="video/mp4" />Your browser does not support video playback.</video>
-      : <pre className="showcase-output" aria-label={kind === 'concurrency' ? 'Output captured from the philosophers executable' : 'Selected lines from the Inception Docker Compose file'}>{kind === 'concurrency' ? philosopherOutput : inceptionSource}</pre>}
-    <a className="showcase-link" href={href} target="_blank" rel="noopener noreferrer" aria-label={`See ${name} on GitHub`}>See project <span aria-hidden="true">↗</span></a>
+  return <div className="project-media">
+    <div className={`showcase-frame showcase-${kind}${video ? ' showcase-video' : ''}`}>
+      {video
+        ? <video key={video.src} controls preload="metadata" playsInline autoPlay={autoplay} muted={autoplay} loop={kind === 'shell' || kind === 'cub'} poster={video.poster} aria-label={video.label}><source src={video.src} type="video/mp4" />Your browser does not support video playback.</video>
+        : <pre className="showcase-output" aria-label={kind === 'concurrency' ? 'Output captured from the philosophers executable' : 'Selected lines from the Inception Docker Compose file'}>{kind === 'concurrency' ? philosopherOutput : inceptionSource}</pre>}
+    </div>
+    <div className="showcase-action"><a className="showcase-link" href={href} target="_blank" rel="noopener noreferrer" aria-label={`See ${name} on GitHub`}>See project <span aria-hidden="true">↗</span></a></div>
   </div>
 }
