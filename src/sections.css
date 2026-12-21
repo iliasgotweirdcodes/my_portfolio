@@ -1,7 +1,7 @@
 .section-intro{display:grid;grid-template-columns:repeat(12,1fr);gap:1em;align-items:end;padding:7em 0 5em}
 .section-intro h2{grid-column:1/7}
 .section-intro p{grid-column:8/13;color:var(--text)}
-.section-intro h2,.about h2,.skills h2,.contact h2{font-size:clamp(50px,7vw,115px);line-height:1;letter-spacing:-.01em}
+.section-intro h2,.about h2,.skills h2,.contact h2{font-family:"General Sans","PP Neue Montreal",sans-serif;font-size:clamp(50px,7vw,115px);font-weight:600;line-height:1;letter-spacing:-.02em;color:inherit}
 .work-controls{display:flex;justify-content:space-between;align-items:end;gap:1.5em;margin-bottom:2em}
 .social-contact-btn-wrapper{display:flex;gap:.5em}
 .social-contact-btn-wrapper a{display:flex;justify-content:space-between;gap:2em;min-width:8em;padding:.6em .8em;border-radius:.3em;background:var(--color-quaternary);color:var(--color-primary-bk);font-size:var(--font-size-primary-sm)}
@@ -15,10 +15,11 @@
 .project-meta{display:flex;justify-content:space-between;gap:1em;padding-top:1em;border-top:1px solid var(--line);color:var(--color-secondary);font-size:var(--font-size-sm)}
 .project-meta span{font-size:inherit}
 .project-title{display:flex;justify-content:space-between;align-items:center;gap:1em;margin:1.2em 0}
-.project-title h3{font-size:var(--font-size-display-title-sm);line-height:1.05}
+.project-title h3{font-family:"General Sans","PP Neue Montreal",sans-serif;font-size:var(--font-size-display-title-sm);font-weight:600;line-height:1.05;letter-spacing:-.02em;color:var(--text)}
 .project-open{flex:none;font-size:var(--font-size-sd-md);opacity:.6}
 .project-open:hover{opacity:1}
 .project-details>p{max-width:45em;color:var(--text)}
+.section-intro p,.project-details>p,.about-copy p,.skills-layout>div:first-child>p,.education-entry p,.contact-layout>div:first-child>p{font-family:"General Sans","PP Neue Montreal",sans-serif;font-weight:500;line-height:1.4}
 .project-tools{display:flex;flex-wrap:wrap;gap:1em;margin-top:1.3em}
 .project-tools span{color:var(--color-secondary);font-size:var(--font-size-sm)}
 .project-tools span+span::before{content:"·";margin-right:1em}
@@ -27,7 +28,7 @@
 .view-list{gap:4em}
 .view-list .project-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:2em;align-items:start}
 .view-list .project-title h3{font-size:var(--font-size-sd-lg)}
-.text-link{display:inline-flex;gap:.4em;width:max-content;border-bottom:1px solid var(--color-secondary);font-size:var(--font-size-primary-sm);opacity:.6}
+.text-link{display:inline-flex;gap:.4em;width:max-content;border-bottom:1px solid var(--color-secondary);font-family:"General Sans","PP Neue Montreal",sans-serif;font-size:var(--font-size-primary-sm);font-weight:500;opacity:1}
 .text-link:hover{color:var(--text);opacity:1}
 .more-work{margin-top:5em}
 .about-layout,.skills-layout,.contact-layout{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1em;padding:7em 0}
@@ -40,24 +41,25 @@
 .education>div:first-child{grid-column:1/6}
 .education-entry{grid-column:7/13;display:grid;grid-template-columns:8em 1fr;gap:1em}
 .eyebrow{font-size:var(--font-size-sm);color:var(--color-secondary);text-transform:uppercase}
-.education h3{margin-top:1em;font-size:var(--font-size-sd-lg)}
+.education h3{margin-top:1em;font-family:"General Sans","PP Neue Montreal",sans-serif;font-size:var(--font-size-sd-lg);font-weight:600;letter-spacing:-.02em}
 .education-entry>span{font-size:var(--font-size-sm)}
-.education-entry strong{font-size:var(--font-size-sd-md)}
+.education-entry strong{font-family:"General Sans","PP Neue Montreal",sans-serif;font-size:var(--font-size-sd-md);font-weight:500}
 .education-entry p{margin-top:.5em;color:var(--text);font-size:var(--font-size-sm)}
 .works-table{margin-top:4em}
 .works-table-row{display:grid;grid-template-columns:4em 2fr 1fr;gap:1em;padding:1em 0;border-top:1px solid var(--line)}
 .works-table-row span:first-child,.works-table-row span:last-child{font-size:var(--font-size-sm);color:var(--color-secondary)}
+.works-table-row span:nth-child(2){font-family:"General Sans","PP Neue Montreal",sans-serif;font-weight:500;color:var(--text)}
 .skills-layout>div:first-child>p{max-width:20em;margin-top:2em;color:var(--text)}
 .skill-item{display:grid;grid-template-columns:4em 1fr;align-items:center;min-height:3.5em;border-top:1px solid var(--line)}
 .skill-item span{font-size:var(--font-size-xsm);color:var(--color-secondary)}
-.skill-item strong{font-size:var(--font-size-sd-md)}
+.skill-item strong{font-family:"General Sans","PP Neue Montreal",sans-serif;font-size:var(--font-size-sd-md);font-weight:500}
 .contact{min-height:100vh;padding-top:2em;background:var(--color-primary-bk);color:var(--color-primary-wh);transition:background-color .3s ease-in,color .3s ease-in}
 .contact .section-topline,.contact .eyebrow{color:var(--color-tertiary)}
 .contact-layout{padding:10em 0}
 .contact h2{margin:1em 0;font-size:clamp(50px,7vw,115px)}
 .contact-layout>div:first-child>p{max-width:40em;color:var(--color-primary-wh)}
 .contact-actions{align-self:end}
-.contact-primary,.contact-secondary{display:flex;justify-content:space-between;gap:1em;padding:1em 0;border-top:1px solid var(--color-line-white);font-size:var(--font-size-sd-md);opacity:.6}
+.contact-primary,.contact-secondary{display:flex;justify-content:space-between;gap:1em;padding:1em 0;border-top:1px solid var(--color-line-white);font-family:"General Sans","PP Neue Montreal",sans-serif;font-size:var(--font-size-sd-md);font-weight:500;opacity:1}
 .contact-primary:hover,.contact-secondary:hover{opacity:1}
 .contact-address{display:flex;flex-direction:column;gap:.7em;margin-top:3em}
 .contact-address span{color:var(--color-tertiary);font-size:var(--font-size-sm)}

@@ -7,7 +7,7 @@
 .showcase-output{width:100%;min-height:27em;max-height:34em;margin:0;padding:2em;overflow:auto;color:#e5eee6;background:#101817;font:clamp(12px,1.45vw,18px)/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap}
 .showcase-stack .showcase-output{color:#dce6e9;background:#17232b}
 .showcase-action{display:flex;justify-content:flex-end;align-items:center;min-height:3.2em;padding-top:.7em}
-.showcase-link{display:inline-flex;align-items:center;gap:.4em;color:var(--text);font-size:var(--font-size-sm);opacity:.65;transition:opacity .2s ease,color .2s ease}
+.showcase-link{display:inline-flex;align-items:center;gap:.4em;color:var(--text);font-family:"General Sans","PP Neue Montreal",sans-serif;font-size:var(--font-size-sm);font-weight:500;opacity:1;transition:opacity .2s ease,color .2s ease}
 .showcase-link:hover,.showcase-link:focus-visible{opacity:1}
 .view-list .showcase-frame{margin-top:0}
 .view-full .showcase-frame{aspect-ratio:16/9}
