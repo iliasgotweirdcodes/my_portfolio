@@ -47,6 +47,9 @@
 .works-table{margin-top:4em}
 .works-table-row{display:grid;grid-template-columns:4em 2fr 1fr;gap:1em;padding:1em 0;border-top:1px solid var(--line)}
 .works-table-row span:first-child,.works-table-row span:last-child{font-size:var(--font-size-sm);color:var(--color-secondary)}
+.works-table-name{display:inline-flex;align-items:baseline;gap:.45em;min-width:0}
+.works-table-name a{display:inline-grid;place-items:center;min-width:1.5em;min-height:1.5em;color:var(--color-secondary);font-size:var(--font-size-sm);transition:color .2s ease-in}
+.works-table-name a:hover,.works-table-name a:focus-visible{color:var(--text)}
 .skills-layout>div:first-child>p{max-width:20em;margin-top:2em;color:var(--text)}
 .skill-item{display:grid;grid-template-columns:4em 1fr;align-items:center;min-height:3.5em;border-top:1px solid var(--line)}
 .skill-item span{font-size:var(--font-size-xsm);color:var(--color-secondary)}
