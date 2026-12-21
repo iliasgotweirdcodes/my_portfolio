@@ -11,7 +11,7 @@ const projects: Project[] = [
   { number: '02', name: 'Interactive Unix Shell', subtitle: 'Systems / Shell', description: 'An interactive Unix shell with custom parsing, variable expansion, pipelines, redirections, and built-in commands.', tools: ['C', 'Unix', 'Processes'], visual: 'shell', href: `${github}/minishell`, status: 'Public on GitHub' },
   { number: '03', name: 'Raycasting Maze', subtitle: 'Graphics / First-person game', description: 'A first-person maze game built in C with MiniLibX. Rays project a 2D map into a 3D view with textured walls, doors, movement, and a minimap.', tools: ['C', 'MiniLibX', 'Raycasting'], visual: 'cub', href: `${github}/CUB_3D`, status: 'Public on GitHub' },
   { number: '04', name: 'Concurrency Simulator', subtitle: 'Concurrency / Simulation', description: 'A dining philosophers simulation using POSIX threads and mutexes to coordinate shared resources.', tools: ['C', 'Pthreads', 'Mutexes'], visual: 'concurrency', href: `${github}/philosophers`, status: 'Public on GitHub' },
-  { number: '05', name: 'Inception', subtitle: 'Infrastructure / DevOps', description: 'A Docker Compose web stack built from custom NGINX, WordPress, and MariaDB images, served over HTTPS with persistent storage.', tools: ['Docker', 'NGINX', 'MariaDB'], visual: 'stack', href: `${github}/inception`, status: 'Public on GitHub' },
+  { number: '05', name: 'Containerized Web Stack', subtitle: 'Infrastructure / DevOps', description: 'A Docker Compose web stack built from custom NGINX, WordPress, and MariaDB images, served over HTTPS with persistent storage.', tools: ['Docker', 'NGINX', 'MariaDB'], visual: 'stack', href: `${github}/inception`, status: 'Public on GitHub' },
 ]
 const skills = ['C', 'C++', 'Python', 'React', 'TypeScript', 'Node.js', 'Express', 'NestJS', 'PostgreSQL', 'Socket.IO', 'Docker', 'Linux', 'Git']
 const Arrow = () => <span aria-hidden="true">↗</span>
@@ -28,7 +28,7 @@ function ProjectCard({ project }: { project: Project }) {
   return <article className="project-card">
     <div className="project-details">
       <div className="project-meta"><span>{project.number} / {project.subtitle}</span><span>{project.status ?? 'View project'}</span></div>
-      <div className="project-title"><h3>{project.name}</h3><a className="project-open" href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`See ${project.name} on GitHub`}><Arrow /></a></div>
+      <div className="project-title"><h3 className={project.visual === 'stack' ? 'project-title-stack' : undefined}>{project.name}</h3><a className="project-open" href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`See ${project.name} on GitHub`}><Arrow /></a></div>
       <p>{project.description}</p>
       <div className={`project-tools${project.name === 'TeamRoom' ? ' project-tools-full' : ''}`} aria-label="Technologies used">{project.tools.map(tool => <span key={tool}>{tool}</span>)}</div>
     </div>

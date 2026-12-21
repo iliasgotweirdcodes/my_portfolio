@@ -27,11 +27,11 @@ const philosopherOutput = `./philo 5 800 200 200 3
 201 2 has taken a fork
 201 2 is eating`
 
-const inceptionSource = `# selected lines from srcs/docker-compose.yml
+const webStackSource = `# selected lines from srcs/docker-compose.yml
 services:
   mariadb:
     build: ./requirements/mariadb
-    image: mariadb:inception
+    image: mariadb:webstack
     secrets:
       - db_password
       - db_root_password
@@ -63,7 +63,7 @@ export default function ProjectShowcase({ kind, href, name }: { kind: ShowcaseKi
     <div className={`showcase-frame showcase-${kind}${video ? ' showcase-video' : ''}`}>
       {video
         ? <video key={video.src} controls preload="metadata" playsInline autoPlay={autoplay} muted={autoplay} loop={kind === 'shell' || kind === 'cub'} poster={video.poster} aria-label={video.label}><source src={video.src} type="video/mp4" />Your browser does not support video playback.</video>
-        : <pre className="showcase-output" aria-label={kind === 'concurrency' ? 'Output captured from the philosophers executable' : 'Selected lines from the Inception Docker Compose file'}>{kind === 'concurrency' ? philosopherOutput : inceptionSource}</pre>}
+        : <pre className="showcase-output" aria-label={kind === 'concurrency' ? 'Output captured from the philosophers executable' : 'Selected lines from the Containerized Web Stack Docker Compose file'}>{kind === 'concurrency' ? philosopherOutput : webStackSource}</pre>}
     </div>
     <div className="showcase-action"><a className="showcase-link" href={href} target="_blank" rel="noopener noreferrer" aria-label={`See ${name} on GitHub`}>See project <span aria-hidden="true">↗</span></a></div>
   </div>
