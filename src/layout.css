@@ -39,7 +39,7 @@ section[id],#education{scroll-margin-top:6em}
 .floating-nav.over-content ul{background:transparent;box-shadow:none;border:0;backdrop-filter:none}
 .floating-nav.over-content a{color:#b8b8b8}
 .floating-nav.over-content a:hover,.floating-nav.over-content a[aria-current]{color:#fff}
-.floating-nav.clears-bio{visibility:hidden;opacity:0;pointer-events:none}
+.floating-nav.clears-bio,.floating-nav.clears-diagram{visibility:hidden;opacity:0;pointer-events:none}
 .floating-nav a{display:block;color:#e4e4e4;font-size:16px;font-weight:400;letter-spacing:-.01em;opacity:1;pointer-events:auto;transition:color .2s ease-in}
 .floating-nav a:hover,.floating-nav a[aria-current]{color:var(--color-primary-wh);opacity:1}
 .floating-nav.on-footer{mix-blend-mode:normal;opacity:1;pointer-events:auto}
