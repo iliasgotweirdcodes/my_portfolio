@@ -22,6 +22,8 @@
 .project-tools{display:flex;flex-wrap:wrap;gap:1em;margin-top:1.3em}
 .project-tools span{color:var(--color-secondary);font-size:var(--font-size-sm)}
 .project-tools span+span::before{content:"·";margin-right:1em}
+.project-tools-full span+span::before{content:none}
+.project-tools-full span:not(:last-child)::after{content:"·";margin-left:1em}
 .view-list{gap:4em}
 .view-list .project-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:2em;align-items:start}
 .view-list .project-title h3{font-size:var(--font-size-sd-lg)}

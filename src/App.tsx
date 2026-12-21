@@ -7,7 +7,7 @@ const email = 'iliaselhlal1@gmail.com'
 
 type Project = { number: string; name: string; subtitle: string; description: string; tools: string[]; visual: ShowcaseKind; href: string; status?: string }
 const projects: Project[] = [
-  { number: '01', name: 'TeamRoom', subtitle: 'Full stack / Team project', description: 'A collaborative workspace for team planning and real-time communication. I worked on direct and team chat, presence, and Socket.IO delivery.', tools: ['React', 'Express', 'PostgreSQL', 'Socket.IO'], visual: 'teamroom', href: 'https://github.com/abdelilahromani/ft_transcendence', status: 'Public on GitHub' },
+  { number: '01', name: 'TeamRoom', subtitle: 'Full stack / Team project', description: 'A collaborative workspace for team planning and real-time communication. Built end-to-end across the full stack — authentication, teams, tasks, messaging, presence, notifications, and deployment.', tools: ['React', 'TypeScript', 'Vite', 'React Query', 'React Router', 'Express', 'Zod', 'JWT', 'Socket.IO', 'Prisma', 'PostgreSQL', 'Docker Compose', 'Nginx'], visual: 'teamroom', href: 'https://github.com/abdelilahromani/ft_transcendence', status: 'Public on GitHub' },
   { number: '02', name: 'Interactive Unix Shell', subtitle: 'Systems / Shell', description: 'An interactive Unix shell with custom parsing, variable expansion, pipelines, redirections, and built-in commands.', tools: ['C', 'Unix', 'Processes'], visual: 'shell', href: `${github}/minishell`, status: 'Public on GitHub' },
   { number: '03', name: 'Raycasting Maze', subtitle: 'Graphics / First-person game', description: 'A first-person maze game built in C with MiniLibX. Rays project a 2D map into a 3D view with textured walls, doors, movement, and a minimap.', tools: ['C', 'MiniLibX', 'Raycasting'], visual: 'cub', href: `${github}/CUB_3D`, status: 'Public on GitHub' },
   { number: '04', name: 'Concurrency Simulator', subtitle: 'Concurrency / Simulation', description: 'A dining philosophers simulation using POSIX threads and mutexes to coordinate shared resources.', tools: ['C', 'Pthreads', 'Mutexes'], visual: 'concurrency', href: `${github}/philosophers`, status: 'Public on GitHub' },
@@ -30,7 +30,7 @@ function ProjectCard({ project }: { project: Project }) {
       <div className="project-meta"><span>{project.number} / {project.subtitle}</span><span>{project.status ?? 'View project'}</span></div>
       <div className="project-title"><h3>{project.name}</h3><a className="project-open" href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`See ${project.name} on GitHub`}><Arrow /></a></div>
       <p>{project.description}</p>
-      <div className="project-tools" aria-label="Technologies used">{project.tools.map(tool => <span key={tool}>{tool}</span>)}</div>
+      <div className={`project-tools${project.name === 'TeamRoom' ? ' project-tools-full' : ''}`} aria-label="Technologies used">{project.tools.map(tool => <span key={tool}>{tool}</span>)}</div>
     </div>
     <ProjectShowcase kind={project.visual} href={project.href} name={project.name} />
   </article>
