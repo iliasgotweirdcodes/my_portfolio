@@ -15,12 +15,18 @@ const projects: Project[] = [
 ]
 const skills = ['C', 'C++', 'Python', 'React', 'TypeScript', 'Node.js', 'Express', 'NestJS', 'PostgreSQL', 'Socket.IO', 'Docker', 'Linux', 'Git']
 const Arrow = () => <span aria-hidden="true">↗</span>
+const SunIcon = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" /></svg>
+const MoonIcon = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20.2 15.8A8.5 8.5 0 0 1 8.2 3.8 8.5 8.5 0 1 0 20.2 15.8Z" /></svg>
 
 type Theme = 'day' | 'night'
 
 function initialTheme(): Theme {
-  const saved = window.localStorage.getItem('portfolio-theme')
-  if (saved === 'day' || saved === 'night') return saved
+  try {
+    const saved = window.localStorage.getItem('portfolio-theme')
+    if (saved === 'day' || saved === 'night') return saved
+  } catch {
+    // Storage can be blocked by browser privacy settings.
+  }
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day'
 }
 
@@ -48,37 +54,52 @@ export default function App() {
   useEffect(() => {
     document.documentElement.classList.toggle('dark-theme', theme === 'night')
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'night' ? '#101010' : '#F9F8F7')
-    window.localStorage.setItem('portfolio-theme', theme)
+    try {
+      window.localStorage.setItem('portfolio-theme', theme)
+    } catch {
+      // The theme still works for this visit when storage is unavailable.
+    }
   }, [theme])
 
   useEffect(() => {
+    const sectionIds = ['work', 'about', 'skills', 'contact'] as const
+    const sections = sectionIds.map(id => document.getElementById(id))
+    const contactElement = document.getElementById('contact')
+    const headerElement = document.querySelector('.site-header')
+    const navElement = document.querySelector('.floating-nav')
+    const footerElement = document.querySelector('.site-footer')
+    const content = Array.from(document.querySelectorAll('.hero-intro p,.hero-name,.hero-bio p,.section-topline span,.section-intro h2,.section-intro p,.work-controls a,.view-mode button,.project-card,.more-work,.about-layout h2,.about-copy p,.about-copy a,.education h3,.education-entry,.works-table-row,.skills-layout h2,.skills-layout p,.skill-item,.contact,.site-footer'))
+    let frame = 0
     const updateActiveSection = () => {
+      frame = 0
       setScrolled(window.scrollY > 16)
-      const current = ['work', 'about', 'skills', 'contact'].reduce((active, id) => {
-        const section = document.getElementById(id)
-        return section && section.getBoundingClientRect().top <= window.innerHeight * 0.45 ? id : active
+      const current = sections.reduce((active, section, index) => {
+        return section && section.getBoundingClientRect().top <= window.innerHeight * 0.45 ? sectionIds[index] : active
       }, 'work')
       setActiveSection(current)
-      const contact = document.getElementById('contact')?.getBoundingClientRect()
-      const headerHeight = document.querySelector('.site-header')?.getBoundingClientRect().height ?? 68
+      const contact = contactElement?.getBoundingClientRect()
+      const headerHeight = headerElement?.getBoundingClientRect().height ?? 68
       setHeaderOnContact(Boolean(contact && contact.top <= headerHeight && contact.bottom > 0))
-      const nav = document.querySelector('.floating-nav')?.getBoundingClientRect()
-      const footer = document.querySelector('.site-footer')?.getBoundingClientRect()
+      const nav = navElement?.getBoundingClientRect()
+      const footer = footerElement?.getBoundingClientRect()
       const navCenter = nav ? nav.top + nav.height / 2 : 0
       const onFooter = Boolean(nav && contact && footer && contact.top <= navCenter && footer.bottom >= navCenter)
       setNavOnFooter(onFooter)
-      const content = document.querySelectorAll('.hero-intro p,.hero-name,.hero-bio p,.section-topline span,.section-intro h2,.section-intro p,.work-controls a,.view-mode button,.project-card,.more-work,.about-layout h2,.about-copy p,.about-copy a,.education h3,.education-entry,.works-table-row,.skills-layout h2,.skills-layout p,.skill-item,.contact,.site-footer')
-      setNavOverContent(Boolean(window.scrollY > 16 && !onFooter && nav && Array.from(content).some(element => {
+      setNavOverContent(Boolean(window.scrollY > 16 && !onFooter && nav && content.some(element => {
         const rect = element.getBoundingClientRect()
         return rect.left < nav.right && rect.right > nav.left && rect.top < nav.bottom && rect.bottom > nav.top
       })))
     }
+    const scheduleUpdate = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateActiveSection)
+    }
     updateActiveSection()
-    window.addEventListener('scroll', updateActiveSection, { passive: true })
-    window.addEventListener('resize', updateActiveSection)
+    window.addEventListener('scroll', scheduleUpdate, { passive: true })
+    window.addEventListener('resize', scheduleUpdate)
     return () => {
-      window.removeEventListener('scroll', updateActiveSection)
-      window.removeEventListener('resize', updateActiveSection)
+      window.cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', scheduleUpdate)
+      window.removeEventListener('resize', scheduleUpdate)
     }
   }, [view])
 
@@ -125,7 +146,7 @@ export default function App() {
   }, [])
 
   return <><a className="skip-link" href="#main">Skip to content</a><div className="site-shell" id="top">
-    <header className={`site-header${headerOnContact ? ' on-contact' : ''}${scrolled ? ' is-scrolled' : ''}`} inert={scrolled}><span className="header-location">Khouribga, Morocco</span><div className="header-identity"><span>El Hlal Ilias</span><span>Full Stack Developer</span></div><div className="theme-switch" role="group" aria-label="Color theme"><button type="button" aria-pressed={theme === 'day'} onClick={() => setTheme('day')}><span className="theme-word">Daytime</span><i className="ri-sun-fill" aria-hidden="true" /></button><button type="button" aria-pressed={theme === 'night'} onClick={() => setTheme('night')}><span className="theme-word">Nighttime</span><i className="ri-contrast-2-fill" aria-hidden="true" /></button></div></header>
+    <header className={`site-header${headerOnContact ? ' on-contact' : ''}${scrolled ? ' is-scrolled' : ''}`} inert={scrolled}><span className="header-location">Khouribga, Morocco</span><div className="header-identity"><span>El Hlal Ilias</span><span>Full Stack Developer</span></div><div className="theme-switch" role="group" aria-label="Color theme"><button type="button" aria-pressed={theme === 'day'} aria-label="Daytime theme" onClick={() => setTheme('day')}><span className="theme-word">Daytime</span><SunIcon /></button><button type="button" aria-pressed={theme === 'night'} aria-label="Nighttime theme" onClick={() => setTheme('night')}><span className="theme-word">Nighttime</span><MoonIcon /></button></div></header>
     <main id="main">
       <section className="hero hero-top page-gutter" aria-labelledby="hero-title"><div className="hero-intro reveal"><p>Hello, I&apos;m a full stack developer based in Khouribga, Morocco.</p></div><div className="hero-main"><h1 id="hero-title" className="hero-name" aria-label="El Hlal Ilias"><span className="hero-wordmark">El Hlal Ilias</span><sup aria-hidden="true">©</sup></h1></div></section>
       <div className="hero-bio page-gutter"><p>I&apos;m a full stack developer and computer science student at 1337, part of the 42 Network. I build across the web, systems, and infrastructure.</p></div>
