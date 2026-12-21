@@ -34,12 +34,14 @@ function initialTheme(): Theme {
 function ProjectCard({ project }: { project: Project & { visual: ShowcaseKind } }) {
   return <article className="project-card">
     <div className="project-details">
-      <div className="project-meta"><span>{project.number} / {project.subtitle}</span><span>{project.status ?? 'View project'}</span></div>
-      <div className="project-title"><h3 className={project.visual === 'stack' ? 'project-title-stack' : undefined}>{project.name}</h3><a className="project-open" href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`See ${project.name} on GitHub`}><Arrow /></a></div>
+      <a className="project-header-link" href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`See ${project.name} on GitHub`}>
+        <div className="project-meta"><span>{project.number} / {project.subtitle}</span><span>{project.status ?? 'View project'}</span></div>
+        <div className="project-title"><h3 className={project.visual === 'stack' ? 'project-title-stack' : undefined}>{project.name}</h3><span className="project-open"><Arrow /></span></div>
+      </a>
       <p>{project.description}</p>
       <div className={`project-tools${project.name === 'TeamRoom' ? ' project-tools-full' : ''}`} aria-label="Technologies used">{project.tools.map(tool => <span key={tool}>{tool}</span>)}</div>
     </div>
-    <ProjectShowcase kind={project.visual} href={project.href} name={project.name} />
+    <ProjectShowcase kind={project.visual} />
   </article>
 }
 

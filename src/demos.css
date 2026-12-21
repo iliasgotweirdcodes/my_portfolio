@@ -3,9 +3,6 @@
 .showcase-frame video,.showcase-frame picture{position:absolute;inset:0;display:block;width:100%;height:100%;background:#101817}
 .showcase-frame video,.showcase-thumbnail{object-fit:cover}
 .showcase-thumbnail{display:block;width:100%;height:100%}
-.showcase-action{display:flex;justify-content:flex-end;align-items:center;min-height:3.2em;padding-top:.7em}
-.showcase-link{display:inline-flex;align-items:center;gap:.4em;color:var(--text);font-size:var(--font-size-sm);opacity:.65;transition:opacity .2s ease,color .2s ease}
-.showcase-link:hover,.showcase-link:focus-visible{opacity:1}
 .view-list .showcase-frame{margin-top:0}
 @media(max-width:999px){.view-list .project-card{display:block}.view-list .showcase-frame{margin-top:2em}}
 @media(max-width:743px){.showcase-frame{margin-top:1.6em}.view-list .showcase-frame{margin-top:1.6em}}

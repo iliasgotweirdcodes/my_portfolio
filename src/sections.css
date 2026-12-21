@@ -12,12 +12,13 @@
 .project-grid{display:flex;flex-direction:column;gap:7em}
 .project-card{min-width:0}
 .project-details{min-width:0}
+.project-header-link{display:block}
 .project-meta{display:flex;justify-content:space-between;gap:1em;padding-top:1em;border-top:1px solid var(--line);color:var(--color-secondary);font-size:var(--font-size-sm)}
 .project-meta span{font-size:inherit}
 .project-title{display:flex;justify-content:space-between;align-items:center;gap:1em;margin:1.2em 0}
 .project-title h3{font-size:var(--font-size-display-title-sm);line-height:1.05}
 .project-open{flex:none;font-size:var(--font-size-sd-md);opacity:.6}
-.project-open:hover{opacity:1}
+.project-header-link:hover .project-open,.project-header-link:focus-visible .project-open{opacity:1}
 .project-details>p{max-width:45em;color:var(--text)}
 .project-tools{display:flex;flex-wrap:wrap;gap:1em;margin-top:1.3em}
 .project-tools span{color:var(--color-secondary);font-size:var(--font-size-sm)}
