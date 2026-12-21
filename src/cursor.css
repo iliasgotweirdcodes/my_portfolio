@@ -1,0 +1,11 @@
+.mouse-cursor{position:fixed;top:0;left:0;z-index:99999;display:none;width:14px;height:14px;border-radius:4px;background:rgba(128,128,128,.55);opacity:0;pointer-events:none;transform:translate3d(-100px,-100px,0) translate(-50%,-50%);will-change:transform;transition:width .2s ease,height .2s ease,background-color .2s ease,opacity .12s ease}
+.dark-theme .mouse-cursor{background:rgba(249,248,247,.5)}
+@media(pointer:fine){
+  html.has-custom-cursor,html.has-custom-cursor body,html.has-custom-cursor *,html.has-custom-cursor *::before,html.has-custom-cursor *::after{cursor:none!important}
+  html.has-custom-cursor .mouse-cursor{display:block}
+  html.has-custom-cursor video::-webkit-media-controls,html.has-custom-cursor video::-webkit-media-controls-panel,html.has-custom-cursor video::-webkit-media-controls-play-button,html.has-custom-cursor video::-webkit-media-controls-timeline{cursor:none!important}
+}
+@media(pointer:coarse){
+  html,body,*,*::before,*::after{cursor:auto!important}
+  .mouse-cursor{display:none!important}
+}
