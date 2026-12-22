@@ -62,8 +62,8 @@
 .contact h2{margin:1em 0;font-size:clamp(50px,7vw,115px)}
 .contact-layout>div:first-child>p{max-width:40em;color:var(--contact-muted);transition:color .3s ease-in}
 .contact-actions{align-self:end}
-.contact-primary,.contact-secondary{display:flex;justify-content:space-between;gap:1em;padding:1em .4em;margin-inline:-.4em;border-top:1px solid var(--line);background:transparent;color:var(--text);font-size:var(--font-size-sd-md);transition:background-color .25s ease,color .3s ease-in,border-color .3s ease-in}
-.contact-primary:hover,.contact-secondary:hover{background:var(--contact-hover)}
+.contact-primary{display:flex;justify-content:space-between;gap:1em;padding:1em .4em;margin-inline:-.4em;border-top:1px solid var(--line);background:transparent;color:var(--text);font-size:var(--font-size-sd-md);transition:background-color .25s ease,color .3s ease-in,border-color .3s ease-in}
+.contact-primary:hover{background:var(--contact-hover)}
 .contact-address{display:flex;flex-direction:column;gap:.7em;margin-top:3em}
 .contact-address span{color:var(--contact-muted);font-size:var(--font-size-sm);transition:color .3s ease-in}
 .contact-address a{color:var(--text);font-size:var(--font-size-display-body);overflow-wrap:anywhere;transition:color .3s ease-in}

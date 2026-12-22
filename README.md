@@ -7,7 +7,7 @@ A responsive portfolio for my work in full stack development, systems programmin
 - Five projects in the index, with detailed showcases for TeamRoom and Containerized Web Stack.
 - Project views in grid, list, and full layouts, with links to the source code.
 - Recorded demos and source previews, plus daytime and nighttime themes.
-- Contact links and a downloadable CV.
+- Contact links.
 
 ## Run locally
 
@@ -29,4 +29,3 @@ npm run build
 - Edit project descriptions, tags, and links in `src/App.tsx`.
 - Edit project media and display previews in `src/ProjectShowcase.tsx` and `public/`.
 - Edit styles in `src/style.css` and the CSS files it imports.
-- Replace the downloadable CV at `public/El_Hlal_Ilias_CV.pdf`.
