@@ -5,7 +5,7 @@
 @media(pointer:fine){
   html.has-custom-cursor,html.has-custom-cursor body,html.has-custom-cursor *,html.has-custom-cursor *::before,html.has-custom-cursor *::after{cursor:none!important}
   html.has-custom-cursor .mouse-cursor{display:block}
-  html.has-custom-cursor video::-webkit-media-controls,html.has-custom-cursor video::-webkit-media-controls-panel,html.has-custom-cursor video::-webkit-media-controls-play-button,html.has-custom-cursor video::-webkit-media-controls-timeline{cursor:none!important}
+  html.has-custom-cursor video,html.has-custom-cursor video::-webkit-media-controls,html.has-custom-cursor video::-webkit-media-controls-panel,html.has-custom-cursor video::-webkit-media-controls-play-button,html.has-custom-cursor video::-webkit-media-controls-timeline{cursor:auto!important}
 }
 @media(pointer:coarse){
   html,body,*,*::before,*::after{cursor:auto!important}

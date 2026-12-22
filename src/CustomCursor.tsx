@@ -12,32 +12,52 @@ export default function CustomCursor() {
     let frame = 0
     let x = 0
     let y = 0
+    let overVideo = false
+    let nativeVideoFullscreen = false
+    const isFullscreen = () => Boolean(document.fullscreenElement ||
+      (document as Document & { webkitFullscreenElement?: Element | null }).webkitFullscreenElement || nativeVideoFullscreen)
     const syncPointer = () => {
-      document.documentElement.classList.toggle('has-custom-cursor', finePointer.matches)
-      if (!finePointer.matches) {
+      const enabled = finePointer.matches && !isFullscreen()
+      document.documentElement.classList.toggle('has-custom-cursor', enabled)
+      if (!enabled) {
         cursor.style.opacity = '0'
         cursor.classList.remove('is-interactive', 'is-pressed')
       }
     }
     const move = (event: MouseEvent) => {
-      if (!finePointer.matches) return
+      if (!finePointer.matches || isFullscreen()) return
       hasPosition = true
       x = event.clientX
       y = event.clientY
+      overVideo = event.target instanceof Element && Boolean(event.target.closest('video'))
       if (!frame) frame = window.requestAnimationFrame(() => {
         cursor.style.transform = `translate3d(${x - 3}px, ${y - 2}px, 0)`
         frame = 0
       })
       cursor.classList.toggle('is-interactive', event.target instanceof Element && Boolean(event.target.closest('a, button, [role="button"]')))
-      cursor.style.opacity = '1'
+      cursor.style.opacity = overVideo ? '0' : '1'
     }
     const hide = () => { cursor.style.opacity = '0' }
-    const show = () => { if (hasPosition && finePointer.matches) cursor.style.opacity = '1' }
+    const show = () => { if (hasPosition && finePointer.matches && !isFullscreen() && !overVideo) cursor.style.opacity = '1' }
     const press = () => { cursor.classList.add('is-pressed') }
     const release = () => { cursor.classList.remove('is-pressed') }
+    const beginNativeVideoFullscreen = (event: Event) => {
+      if (event.target instanceof HTMLVideoElement) {
+        nativeVideoFullscreen = true
+        syncPointer()
+      }
+    }
+    const endNativeVideoFullscreen = () => {
+      nativeVideoFullscreen = false
+      syncPointer()
+    }
 
     syncPointer()
     finePointer.addEventListener('change', syncPointer)
+    document.addEventListener('fullscreenchange', syncPointer)
+    document.addEventListener('webkitfullscreenchange', syncPointer)
+    document.addEventListener('webkitbeginfullscreen', beginNativeVideoFullscreen, true)
+    document.addEventListener('webkitendfullscreen', endNativeVideoFullscreen, true)
     window.addEventListener('mousemove', move, { passive: true })
     document.documentElement.addEventListener('mouseleave', hide)
     document.documentElement.addEventListener('mouseenter', show)
@@ -49,6 +69,10 @@ export default function CustomCursor() {
       window.cancelAnimationFrame(frame)
       document.documentElement.classList.remove('has-custom-cursor')
       finePointer.removeEventListener('change', syncPointer)
+      document.removeEventListener('fullscreenchange', syncPointer)
+      document.removeEventListener('webkitfullscreenchange', syncPointer)
+      document.removeEventListener('webkitbeginfullscreen', beginNativeVideoFullscreen, true)
+      document.removeEventListener('webkitendfullscreen', endNativeVideoFullscreen, true)
       window.removeEventListener('mousemove', move)
       document.documentElement.removeEventListener('mouseleave', hide)
       document.documentElement.removeEventListener('mouseenter', show)
