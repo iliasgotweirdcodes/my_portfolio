@@ -144,7 +144,8 @@ export default function App() {
   return <><a className="skip-link" href="#main">Skip to content</a><div className="site-shell" id="top">
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}`} inert={scrolled}>
       <div className="header-identity"><span>El Hlal Ilias</span><span>Full Stack Developer</span></div>
-      <div className="theme-switch" role="group" aria-label="Color theme">
+      <div className={`theme-switch${theme === 'night' ? ' is-night' : ''}`} role="group" aria-label="Color theme">
+        <span className="theme-switch-indicator" aria-hidden="true" />
         <button type="button" aria-pressed={theme === 'day'} aria-label="Switch to light theme" onClick={() => setTheme('day')}><Sun size={20} strokeWidth={1.75} aria-hidden="true" /></button>
         <button type="button" aria-pressed={theme === 'night'} aria-label="Switch to dark theme" onClick={() => setTheme('night')}><Moon size={20} strokeWidth={1.75} aria-hidden="true" /></button>
       </div>

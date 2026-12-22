@@ -5,10 +5,7 @@
   .about-layout,.skills-layout,.contact-layout{padding:5em 0}
 }
 @media(max-width:743px){
-  .site-header{grid-template-columns:1fr auto;align-items:center;padding:1em 1.5em}
-  .header-identity{grid-column:1;justify-self:start}
-  .theme-switch{grid-column:2}
-  .theme-switch button{width:44px;height:44px}
+  .site-header{padding:1em 1.5rem}
   .hero-top{min-height:calc(100svh - 76px);padding-top:10em;padding-bottom:10em}
   .hero-bio{padding-bottom:160px}
   .hero-name{font-size:clamp(34px,11.5vw,80px)}
