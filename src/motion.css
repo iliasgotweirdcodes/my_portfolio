@@ -2,7 +2,8 @@
 .reveal.active{opacity:1;transform:translateY(0)}
 @media(max-width:999px){
   .section-intro{padding:5em 0 3em}
-  .about-layout,.skills-layout,.contact-layout{padding:5em 0}
+  .about-layout,.skills-layout{padding:5em 0}
+  .contact-layout{padding:6em 0}
 }
 @media(max-width:743px){
   .site-header{padding:1em 1.5rem}
@@ -12,7 +13,7 @@
   .hero-bio p{margin-left:0}
   .section-intro,.about-layout,.skills-layout,.contact-layout,.education{display:block}
   .section-intro h2,.about h2,.skills h2,.contact h2{font-size:clamp(50px,12vw,68px)}
-  .section-intro p,.about-copy,.skill-list,.contact-actions{margin-top:2em}
+  .section-intro p,.about-copy,.skill-list{margin-top:2em}
   .work-controls{align-items:start;flex-direction:column}
   .view-mode button{min-height:44px;padding:0 .4em}
   .project-grid{gap:5em}
@@ -22,8 +23,8 @@
   .education-entry{margin-top:2em}
   .works-table-row{grid-template-columns:2em 1fr}
   .works-table-row span:last-child{grid-column:2}
-  .contact-layout{padding:7em 0}
-  .contact-address a{font-size:var(--font-size-sd-md)}
+  .contact-layout{padding:3.5rem 0 6rem}
+  .contact-actions{margin-top:3rem}
   .contact-links{flex-wrap:wrap}
   .contact-links a:last-child{margin-left:0}
   .site-footer{grid-template-columns:1fr 1fr;row-gap:1em}
