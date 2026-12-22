@@ -4,7 +4,7 @@ A responsive portfolio for my work in full stack development, systems programmin
 
 ## What you'll find
 
-- Five featured projects: TeamRoom, Interactive Unix Shell, Raycasting Maze, Concurrency Simulator, and Containerized Web Stack.
+- Five projects in the index, with detailed showcases for TeamRoom and Containerized Web Stack.
 - Project views in grid, list, and full layouts, with links to the source code.
 - Recorded demos and source previews, plus daytime and nighttime themes.
 - Contact links and a downloadable CV.
