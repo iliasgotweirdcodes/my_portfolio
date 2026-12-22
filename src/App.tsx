@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Code2, Home, Mail, Moon, Sun, User } from 'lucide-react'
 import ProjectShowcase, { type ShowcaseKind } from './ProjectShowcase'
 
 const github = 'https://github.com/iliasgotweirdcodes'
@@ -16,8 +17,6 @@ const projects: Project[] = [
 const showcaseProjects = projects.filter((project): project is Project & { visual: ShowcaseKind } => project.visual === 'teamroom' || project.visual === 'stack')
 const skills = ['C', 'C++', 'Python', 'JavaScript', 'React', 'TypeScript', 'Node.js', 'Express', 'NestJS', 'PostgreSQL', 'Socket.IO', 'Docker', 'Linux', 'Git']
 const Arrow = () => <span aria-hidden="true">↗</span>
-const SunIcon = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" /></svg>
-const MoonIcon = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20.2 15.8A8.5 8.5 0 0 1 8.2 3.8 8.5 8.5 0 1 0 20.2 15.8Z" /></svg>
 
 type Theme = 'day' | 'night'
 
@@ -50,11 +49,7 @@ export default function App() {
   const [view, setView] = useState<'grid' | 'list' | 'full'>('grid')
   const [activeSection, setActiveSection] = useState('work')
   const [scrolled, setScrolled] = useState(false)
-  const [navOverContent, setNavOverContent] = useState(false)
-  const [navClearsBio, setNavClearsBio] = useState(false)
-  const [navClearsDiagram, setNavClearsDiagram] = useState(false)
-  const [navOnFooter, setNavOnFooter] = useState(false)
-  const [headerOnContact, setHeaderOnContact] = useState(false)
+  const [navOnDarkSurface, setNavOnDarkSurface] = useState(false)
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark-theme', theme === 'night')
@@ -70,12 +65,8 @@ export default function App() {
     const sectionIds = ['work', 'about', 'skills', 'contact'] as const
     const sections = sectionIds.map(id => document.getElementById(id))
     const contactElement = document.getElementById('contact')
-    const headerElement = document.querySelector('.site-header')
     const navElement = document.querySelector('.floating-nav')
-    const bioElement = document.querySelector('.hero-bio p')
-    const diagramElement = document.querySelector('.showcase-stack')
     const footerElement = document.querySelector('.site-footer')
-    const content = Array.from(document.querySelectorAll('.hero-intro p,.hero-name,.hero-bio p,.section-topline span,.section-intro h2,.section-intro p,.work-controls a,.view-mode button,.project-card,.more-work,.about-layout h2,.about-copy p,.about-copy a,.education h3,.education-entry,.works-table-row,.skills-layout h2,.skills-layout p,.skill-item,.contact,.site-footer'))
     let frame = 0
     const updateActiveSection = () => {
       frame = 0
@@ -85,26 +76,11 @@ export default function App() {
       }, 'work')
       setActiveSection(current)
       const contact = contactElement?.getBoundingClientRect()
-      const headerHeight = headerElement?.getBoundingClientRect().height ?? 68
-      setHeaderOnContact(Boolean(contact && contact.top <= headerHeight && contact.bottom > 0))
       const nav = navElement?.getBoundingClientRect()
-      const bio = bioElement?.getBoundingClientRect()
-      const diagram = diagramElement?.getBoundingClientRect()
       const footer = footerElement?.getBoundingClientRect()
       const navCenter = nav ? nav.top + nav.height / 2 : 0
-      const onFooter = Boolean(nav && contact && footer && contact.top <= navCenter && footer.bottom >= navCenter)
-      setNavOnFooter(onFooter)
-      const clearsBio = Boolean(nav && bio && bio.left < nav.right && bio.right > nav.left && bio.top < nav.bottom && bio.bottom > nav.top)
-      setNavClearsBio(clearsBio)
-      // Both diagram images place the storage labels in this lower region.
-      const clearsDiagram = Boolean(nav && diagram &&
-        nav.left < diagram.left + diagram.width * .85 && nav.right > diagram.left + diagram.width * .36 &&
-        nav.top < diagram.top + diagram.height * .9 && nav.bottom > diagram.top + diagram.height * .64)
-      setNavClearsDiagram(clearsDiagram)
-      setNavOverContent(Boolean(window.scrollY > 16 && !onFooter && !clearsBio && !clearsDiagram && nav && content.some(element => {
-        const rect = element.getBoundingClientRect()
-        return rect.left < nav.right && rect.right > nav.left && rect.top < nav.bottom && rect.bottom > nav.top
-      })))
+      setNavOnDarkSurface(Boolean(nav && ((contact && contact.top <= navCenter && contact.bottom >= navCenter) ||
+        (footer && footer.top <= navCenter && footer.bottom >= navCenter))))
     }
     const scheduleUpdate = () => {
       if (!frame) frame = window.requestAnimationFrame(updateActiveSection)
@@ -166,11 +142,22 @@ export default function App() {
   }, [])
 
   return <><a className="skip-link" href="#main">Skip to content</a><div className="site-shell" id="top">
-    <header className={`site-header${headerOnContact ? ' on-contact' : ''}${scrolled ? ' is-scrolled' : ''}`} inert={scrolled}><span className="header-location">Khouribga, Morocco</span><div className="header-identity"><span>El Hlal Ilias</span><span>Full Stack Developer</span></div><div className="theme-switch" role="group" aria-label="Color theme"><button type="button" aria-pressed={theme === 'day'} aria-label="Daytime theme" onClick={() => setTheme('day')}><span className="theme-word">Daytime</span><SunIcon /></button><button type="button" aria-pressed={theme === 'night'} aria-label="Nighttime theme" onClick={() => setTheme('night')}><span className="theme-word">Nighttime</span><MoonIcon /></button></div></header>
+    <header className={`site-header${scrolled ? ' is-scrolled' : ''}`} inert={scrolled}>
+      <div className="header-identity"><span>El Hlal Ilias</span><span>Full Stack Developer</span></div>
+      <div className="theme-switch" role="group" aria-label="Color theme">
+        <button type="button" aria-pressed={theme === 'day'} aria-label="Switch to light theme" onClick={() => setTheme('day')}><Sun size={20} strokeWidth={1.75} aria-hidden="true" /></button>
+        <button type="button" aria-pressed={theme === 'night'} aria-label="Switch to dark theme" onClick={() => setTheme('night')}><Moon size={20} strokeWidth={1.75} aria-hidden="true" /></button>
+      </div>
+    </header>
     <main id="main">
-      <section className="hero hero-top page-gutter" aria-labelledby="hero-title"><div className="hero-intro reveal"><p>Hello, I&apos;m a full stack developer based in Khouribga, Morocco.</p></div><div className="hero-main"><h1 id="hero-title" className="hero-name" aria-label="El Hlal Ilias"><span className="hero-wordmark">El Hlal Ilias</span><sup aria-hidden="true">©</sup></h1></div></section>
-      <div className="hero-bio page-gutter"><p>I&apos;m a full stack developer and computer science student at 1337, part of the 42 Network. I build across the web, systems, and infrastructure.</p></div>
-      <div className="floating-nav-slot"><nav className={`floating-nav${navOnFooter ? ' on-footer' : navClearsBio ? ' clears-bio' : navClearsDiagram ? ' clears-diagram' : navOverContent ? ' over-content' : ''}`} aria-label="Section navigation" inert={navClearsBio || navClearsDiagram}><ul><li><a href="#work" aria-current={activeSection === 'work' ? 'location' : undefined}>Work</a></li><li><a href="#about" aria-current={activeSection === 'about' ? 'location' : undefined}>About</a></li><li><a href="#skills" aria-current={activeSection === 'skills' ? 'location' : undefined}>Skills</a></li><li><a href="#contact" aria-current={activeSection === 'contact' ? 'location' : undefined}>Contact</a></li></ul></nav></div>
+      <section className="hero hero-top page-gutter" aria-labelledby="hero-title"><div className="hero-main"><h1 id="hero-title" className="hero-name" aria-label="El Hlal Ilias"><span className="hero-wordmark">El Hlal Ilias</span><sup aria-hidden="true">©</sup></h1></div></section>
+      <div className="hero-bio page-gutter"><p>Hello, I&apos;m El Hlal Ilias, a full stack developer and computer science student at 1337, part of the 42 Network, based in Khouribga, Morocco. I build across the web, systems, and infrastructure.</p></div>
+      <nav className={`floating-nav${navOnDarkSurface ? ' on-dark-surface' : ''}`} aria-label="Section navigation"><ul>
+        <li><a href="#work" aria-label="Work" aria-current={activeSection === 'work' ? 'location' : undefined}><Home size={19} strokeWidth={1.75} aria-hidden="true" /><span className="dock-tooltip" aria-hidden="true">Work</span></a></li>
+        <li><a href="#about" aria-label="About" aria-current={activeSection === 'about' ? 'location' : undefined}><User size={19} strokeWidth={1.75} aria-hidden="true" /><span className="dock-tooltip" aria-hidden="true">About</span></a></li>
+        <li><a href="#skills" aria-label="Skills" aria-current={activeSection === 'skills' ? 'location' : undefined}><Code2 size={19} strokeWidth={1.75} aria-hidden="true" /><span className="dock-tooltip" aria-hidden="true">Skills</span></a></li>
+        <li><a href="#contact" aria-label="Contact" aria-current={activeSection === 'contact' ? 'location' : undefined}><Mail size={19} strokeWidth={1.75} aria-hidden="true" /><span className="dock-tooltip" aria-hidden="true">Contact</span></a></li>
+      </ul></nav>
       <div className="hero-middle"><section className="work page-gutter" id="work" aria-labelledby="work-title"><div className="section-topline"><span>01 / Work</span><span>Featured projects ({String(showcaseProjects.length).padStart(2, '0')})</span></div><div className="section-intro reveal"><h2 id="work-title">Selected <em>work.</em></h2><p>I build across web applications, systems programming, and infrastructure, solving problems from architecture through deployment. Explore some of my projects below, or see more on GitHub.</p></div><div className="work-controls"><div className="social-contact-btn-wrapper"><a href={github} target="_blank" rel="noopener noreferrer" data-text="GitHub">GitHub <Arrow /></a><a href={linkedin} target="_blank" rel="noopener noreferrer" data-text="LinkedIn">LinkedIn <Arrow /></a></div><div className="view-mode" role="group" aria-label="Project view">{(['grid', 'list', 'full'] as const).map(mode => <button type="button" className={view === mode ? 'is-active' : ''} aria-pressed={view === mode} onClick={() => setView(mode)} key={mode}>{mode[0].toUpperCase() + mode.slice(1)}</button>)}</div></div><div className={'project-grid view-' + view}>{showcaseProjects.map((project, index) => <ProjectCard project={project} showcaseNumber={String(index + 1).padStart(2, '0')} key={project.number} />)}</div><a className="text-link more-work" href={github} target="_blank" rel="noopener noreferrer" data-text="GitHub">Explore more on GitHub <Arrow /></a></section>
       <section className="about page-gutter" id="about" aria-labelledby="about-title"><div className="section-topline"><span>02 / About</span><span>A little more about me</span></div><div className="about-layout"><h2 id="about-title">Curious about how<br /><em>things work.</em></h2><div className="about-copy"><p>I&apos;m El Hlal Ilias, a full stack developer and computer science student at <strong>1337 (42 Network)</strong>. My work brings together web applications, low-level programming, and infrastructure.</p><p>From real-time team tools to shells and containerized services, each project is a chance to understand a system and make it work better.</p><a className="text-link" href={linkedin} target="_blank" rel="noopener noreferrer">Connect on LinkedIn <Arrow /></a></div></div><div className="education" id="education"><div><span className="eyebrow">Education</span><h3>Learning by building.</h3></div><div className="education-entry"><span>2024 — Present</span><div><strong>1337 Coding School</strong><p>42 Network · Common Core completed in 2026</p></div></div></div><div className="works-table reveal">{projects.map(project => <div className="works-table-row" key={project.number}><span>{project.number}</span><span className="works-table-name">{project.name}<a href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`See ${project.name} on GitHub`} title={`See ${project.name} on GitHub`}>↗</a></span><span>{project.subtitle}</span></div>)}</div></section>
       <section className="skills page-gutter" id="skills" aria-labelledby="skills-title"><div className="section-topline"><span>03 / Skills</span><span>My toolkit</span></div><div className="skills-layout"><div><h2 id="skills-title">Tools I<br /><em>work with.</em></h2><p>A practical toolkit shaped by building and shipping projects.</p></div><div className="skill-list">{skills.map((skill, index) => <div className="skill-item" key={skill}><span>{String(index + 1).padStart(2, '0')}</span><strong>{skill}</strong></div>)}</div></div></section>
