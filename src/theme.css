@@ -1,5 +1,5 @@
 .dark-theme{--surface:var(--color-primary-bk);--text:var(--color-primary-wh);--line:var(--color-line-white);color-scheme:dark}
-.dark-theme .floating-nav,.floating-nav.on-dark-surface{--dock-bg:rgba(28,28,30,.55);--dock-border:rgba(255,255,255,.14);--dock-shadow:0 8px 32px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);--dock-fg:#F9F8F7;--dock-bubble:rgba(255,255,255,.15);--dock-tooltip-bg:rgba(45,45,47,.85)}
+.dark-theme .floating-nav{--dock-bg:rgba(28,28,30,.6);--dock-border:rgba(255,255,255,.15);--dock-shadow:0 8px 32px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);--dock-fg:#F9F8F7;--dock-bubble:rgba(255,255,255,.16);--dock-tooltip-bg:rgba(45,45,47,.9)}
 .dark-theme .theme-switch{background:rgba(255,255,255,.04)}
 .dark-theme .theme-switch-indicator{box-shadow:0 1px 7px rgba(0,0,0,.4)}
 .dark-theme .theme-switch button:hover{background:rgba(255,255,255,.08)}

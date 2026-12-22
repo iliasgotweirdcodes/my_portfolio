@@ -49,7 +49,6 @@ export default function App() {
   const [view, setView] = useState<'grid' | 'list' | 'full'>('grid')
   const [activeSection, setActiveSection] = useState('work')
   const [scrolled, setScrolled] = useState(false)
-  const [navOnDarkSurface, setNavOnDarkSurface] = useState(false)
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark-theme', theme === 'night')
@@ -64,9 +63,6 @@ export default function App() {
   useEffect(() => {
     const sectionIds = ['work', 'about', 'skills', 'contact'] as const
     const sections = sectionIds.map(id => document.getElementById(id))
-    const contactElement = document.getElementById('contact')
-    const navElement = document.querySelector('.floating-nav')
-    const footerElement = document.querySelector('.site-footer')
     let frame = 0
     const updateActiveSection = () => {
       frame = 0
@@ -75,12 +71,6 @@ export default function App() {
         return section && section.getBoundingClientRect().top <= window.innerHeight * 0.45 ? sectionIds[index] : active
       }, 'work')
       setActiveSection(current)
-      const contact = contactElement?.getBoundingClientRect()
-      const nav = navElement?.getBoundingClientRect()
-      const footer = footerElement?.getBoundingClientRect()
-      const navCenter = nav ? nav.top + nav.height / 2 : 0
-      setNavOnDarkSurface(Boolean(nav && ((contact && contact.top <= navCenter && contact.bottom >= navCenter) ||
-        (footer && footer.top <= navCenter && footer.bottom >= navCenter))))
     }
     const scheduleUpdate = () => {
       if (!frame) frame = window.requestAnimationFrame(updateActiveSection)
@@ -153,7 +143,7 @@ export default function App() {
     <main id="main">
       <section className="hero hero-top page-gutter" aria-labelledby="hero-title"><div className="hero-main"><h1 id="hero-title" className="hero-name" aria-label="El Hlal Ilias"><span className="hero-wordmark">El Hlal Ilias</span><sup aria-hidden="true">©</sup></h1></div></section>
       <div className="hero-bio page-gutter"><p>Hello, I&apos;m El Hlal Ilias, a full stack developer and computer science student at 1337, part of the 42 Network, based in Khouribga, Morocco. I build across the web, systems, and infrastructure.</p></div>
-      <nav className={`floating-nav${navOnDarkSurface ? ' on-dark-surface' : ''}`} aria-label="Section navigation"><ul>
+      <nav className="floating-nav" aria-label="Section navigation"><ul>
         <li><a href="#work" aria-label="Work" aria-current={activeSection === 'work' ? 'location' : undefined}><Home size={19} strokeWidth={1.75} aria-hidden="true" /><span className="dock-tooltip" aria-hidden="true">Work</span></a></li>
         <li><a href="#about" aria-label="About" aria-current={activeSection === 'about' ? 'location' : undefined}><User size={19} strokeWidth={1.75} aria-hidden="true" /><span className="dock-tooltip" aria-hidden="true">About</span></a></li>
         <li><a href="#skills" aria-label="Skills" aria-current={activeSection === 'skills' ? 'location' : undefined}><Code2 size={19} strokeWidth={1.75} aria-hidden="true" /><span className="dock-tooltip" aria-hidden="true">Skills</span></a></li>

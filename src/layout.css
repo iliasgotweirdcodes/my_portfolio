@@ -12,7 +12,7 @@ strong{font-weight:400}
 em{font-style:normal}
 ul{margin:0;padding:0;list-style:none}
 ::selection{background:var(--color-primary-bk);color:var(--color-primary-wh)}
-footer ::selection,.contact ::selection{background:var(--color-primary-wh);color:var(--color-primary-bk)}
+.dark-theme .contact ::selection,.dark-theme .site-footer ::selection{background:var(--color-primary-wh);color:var(--color-primary-bk)}
 :focus-visible{outline:1px solid currentColor;outline-offset:4px}
 .page-gutter{padding-left:1.5em;padding-right:1.5em}
 .site-shell{overflow:clip}
@@ -34,12 +34,12 @@ section[id],#education{scroll-margin-top:6em}
 .theme-switch button[aria-pressed="true"]{color:var(--text)}
 .theme-switch svg{display:block;width:20px;height:20px;transition:color .25s ease}
 .site-header.is-scrolled{background:transparent;opacity:0;pointer-events:none}
-.floating-nav{--dock-bg:rgba(255,255,255,.55);--dock-border:rgba(255,255,255,.65);--dock-shadow:0 8px 32px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.7);--dock-fg:#101010;--dock-bubble:rgba(255,255,255,.7);--dock-tooltip-bg:rgba(255,255,255,.85);position:fixed;z-index:50;bottom:20px;left:50%;width:max-content;max-width:calc(100% - 3em);transform:translateX(-50%);opacity:1;pointer-events:auto}
-.floating-nav ul{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:8px 12px;border:1px solid var(--dock-border);border-radius:9999px;background:var(--dock-bg);box-shadow:var(--dock-shadow);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);transition:background-color .2s ease-in,border-color .2s ease-in,box-shadow .2s ease-in}
+.floating-nav{--dock-bg:rgba(255,255,255,.65);--dock-border:rgba(255,255,255,.85);--dock-shadow:0 8px 32px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.7);--dock-fg:#101010;--dock-bubble:rgba(239,238,237,.8);--dock-tooltip-bg:rgba(255,255,255,.9);position:fixed;z-index:50;bottom:20px;left:50%;width:max-content;max-width:calc(100% - 3em);transform:translateX(-50%);opacity:1;pointer-events:auto}
+.floating-nav ul{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:8px 12px;border:1px solid var(--dock-border);border-radius:9999px;background:var(--dock-bg);box-shadow:var(--dock-shadow);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);transition:background-color .25s ease,border-color .25s ease,box-shadow .25s ease}
 .floating-nav li{display:block}
-.floating-nav a{position:relative;display:grid;place-items:center;width:40px;height:40px;border-radius:9999px;color:var(--dock-fg);transition:background-color .2s ease-in,transform .2s ease-in,color .2s ease-in}
+.floating-nav a{position:relative;display:grid;place-items:center;width:40px;height:40px;border-radius:9999px;color:var(--dock-fg);transition:background-color .25s ease,transform .25s ease,color .25s ease}
 .floating-nav a:hover,.floating-nav a:focus,.floating-nav a[aria-current]{background:var(--dock-bubble);transform:scale(1.06)}
-.floating-nav .dock-tooltip{position:absolute;bottom:calc(100% + 14px);left:50%;padding:6px 9px;border:1px solid var(--dock-border);border-radius:9px;background:var(--dock-tooltip-bg);box-shadow:0 4px 14px rgba(0,0,0,.1);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);color:var(--dock-fg);font-size:var(--font-size-xsm);line-height:1;white-space:nowrap;opacity:0;pointer-events:none;transform:translate(-50%,4px);transition:opacity .2s ease-in,transform .2s ease-in}
+.floating-nav .dock-tooltip{position:absolute;bottom:calc(100% + 14px);left:50%;padding:6px 9px;border:1px solid var(--dock-border);border-radius:9px;background:var(--dock-tooltip-bg);box-shadow:0 4px 14px rgba(0,0,0,.1);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);color:var(--dock-fg);font-size:var(--font-size-xsm);line-height:1;white-space:nowrap;opacity:0;pointer-events:none;transform:translate(-50%,4px);transition:opacity .25s ease,transform .25s ease,background-color .25s ease,color .25s ease,border-color .25s ease}
 .floating-nav a:hover .dock-tooltip,.floating-nav a:focus .dock-tooltip{opacity:1;transform:translate(-50%,0)}
 .hero-top{display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(100svh - 64px);padding-top:8em;padding-bottom:5em}
 .hero-main{width:100%}
