@@ -1,8 +1,7 @@
-.mouse-cursor{position:fixed;top:0;left:0;z-index:99999;display:none;width:22px;height:26px;opacity:0;pointer-events:none;transform:translate3d(-100px,-100px,0);will-change:transform;transition:opacity .12s ease}
-.mouse-cursor svg{display:block;width:100%;height:100%;transition:transform .15s ease-out}
+.mouse-cursor{position:fixed;top:0;left:0;z-index:99999;display:none;width:18px;height:22px;color:var(--text);opacity:0;pointer-events:none;transform:translate3d(-100px,-100px,0);will-change:transform;transition:opacity .12s ease,color .3s ease-in}
+.mouse-cursor svg{display:block;width:100%;height:100%;transition:transform .15s ease-out,opacity .15s ease-out;transform-origin:3px 2px}
+.mouse-cursor.is-interactive svg{transform:scale(1.08);opacity:.85}
 .mouse-cursor.is-pressed svg{transform:scale(.94)}
-.cursor-outline{stroke:transparent}
-.dark-theme .cursor-outline{stroke:rgba(255,255,255,.22)}
 @media(pointer:fine){
   html.has-custom-cursor,html.has-custom-cursor body,html.has-custom-cursor *,html.has-custom-cursor *::before,html.has-custom-cursor *::after{cursor:none!important}
   html.has-custom-cursor .mouse-cursor{display:block}
