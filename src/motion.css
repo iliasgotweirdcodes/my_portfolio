@@ -22,7 +22,7 @@
   .project-meta{flex-wrap:wrap}
   .education-entry{margin-top:2em}
   .works-table-row{grid-template-columns:2em 1fr}
-  .works-table-row span:last-child{grid-column:2}
+  .works-table-row span:last-child{grid-column:2;text-align:left}
   .contact-layout{padding:3.5rem 0 6rem}
   .contact-actions{margin-top:3rem}
   .contact-links{flex-wrap:wrap}

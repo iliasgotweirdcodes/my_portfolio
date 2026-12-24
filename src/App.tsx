@@ -6,13 +6,14 @@ const github = 'https://github.com/iliasgotweirdcodes'
 const linkedin = 'https://www.linkedin.com/in/ilias-el-hlal/'
 const email = 'iliaselhlal1@gmail.com'
 
-type Project = { number: string; name: string; subtitle: string; description: string; tools: string[]; visual: ShowcaseKind | 'shell' | 'cub' | 'concurrency'; href: string; status?: string }
+type Project = { number: string; name: string; subtitle: string; description: string; tools: string[]; visual: ShowcaseKind | 'shell' | 'cub' | 'concurrency' | 'irc'; href: string; status?: string }
 const projects: Project[] = [
   { number: '01', name: 'TeamRoom', subtitle: 'Full stack / Team project', description: 'A collaborative workspace for team planning and real-time communication. Built end-to-end across the full stack — authentication, teams, tasks, messaging, presence, notifications, and deployment.', tools: ['React', 'TypeScript', 'Vite', 'React Query', 'React Router', 'Express', 'Zod', 'JWT', 'Socket.IO', 'Prisma', 'PostgreSQL', 'Docker Compose', 'Nginx'], visual: 'teamroom', href: 'https://github.com/abdelilahromani/ft_transcendence', status: 'Public on GitHub' },
   { number: '02', name: 'Interactive Unix Shell', subtitle: 'Systems / Shell', description: 'An interactive Unix shell with custom parsing, variable expansion, pipelines, redirections, and built-in commands.', tools: ['C', 'Unix', 'Processes'], visual: 'shell', href: `${github}/minishell`, status: 'Public on GitHub' },
   { number: '03', name: 'Raycasting Maze', subtitle: 'Graphics / First-person game', description: 'A first-person maze game built in C with MiniLibX. Rays project a 2D map into a 3D view with textured walls, doors, movement, and a minimap.', tools: ['C', 'MiniLibX', 'Raycasting'], visual: 'cub', href: `${github}/CUB_3D`, status: 'Public on GitHub' },
   { number: '04', name: 'Concurrency Simulator', subtitle: 'Concurrency / Simulation', description: 'A dining philosophers simulation using POSIX threads and mutexes to coordinate shared resources.', tools: ['C', 'Pthreads', 'Mutexes'], visual: 'concurrency', href: `${github}/philosophers`, status: 'Public on GitHub' },
-  { number: '05', name: 'Containerized Web Stack', subtitle: 'Infrastructure / DevOps', description: 'A Docker Compose web stack built from custom NGINX, WordPress, and MariaDB images, served over HTTPS with persistent storage.', tools: ['Docker', 'NGINX', 'MariaDB'], visual: 'stack', href: `${github}/inception`, status: 'Public on GitHub' },
+  { number: '05', name: 'IRC Chat Server', subtitle: 'Networking / IRC Server', description: 'An IRC chat server.', tools: ['C++', 'Sockets', 'IRC'], visual: 'irc', href: `${github}/ft_irc`, status: 'Public on GitHub' },
+  { number: '06', name: 'Containerized Web Stack', subtitle: 'Infrastructure / DevOps', description: 'A Docker Compose web stack built from custom NGINX, WordPress, and MariaDB images, served over HTTPS with persistent storage.', tools: ['Docker', 'NGINX', 'MariaDB'], visual: 'stack', href: `${github}/inception`, status: 'Public on GitHub' },
 ]
 const showcaseProjects = projects.filter((project): project is Project & { visual: ShowcaseKind } => project.visual === 'teamroom' || project.visual === 'stack')
 const skills = ['C', 'C++', 'Python', 'JavaScript', 'React', 'TypeScript', 'Node.js', 'Express', 'NestJS', 'PostgreSQL', 'Socket.IO', 'Docker', 'Linux', 'Git']

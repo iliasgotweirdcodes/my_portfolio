@@ -46,7 +46,8 @@
 .education-entry strong{font-size:var(--font-size-sd-md)}
 .education-entry p{margin-top:.5em;color:var(--text);font-size:var(--font-size-sm)}
 .works-table{margin-top:4em}
-.works-table-row{display:grid;grid-template-columns:4em 2fr 1fr;gap:1em;padding:1em 0;border-top:1px solid var(--line)}
+.works-table-row{display:grid;grid-template-columns:4em minmax(0,2fr) minmax(0,1fr);gap:1em;padding:1em 0;border-top:1px solid var(--line)}
+.works-table-row>span:last-child{text-align:right}
 .works-table-row span:first-child,.works-table-row span:last-child{font-size:var(--font-size-sm);color:var(--color-secondary)}
 .works-table-name{display:inline-flex;align-items:baseline;gap:.45em;min-width:0}
 .works-table-name a{display:inline-grid;place-items:center;min-width:1.5em;min-height:1.5em;color:var(--color-secondary);font-size:var(--font-size-sm);transition:color .2s ease-in}
